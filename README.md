@@ -84,6 +84,7 @@ Tato sekce je připravená pro případ, kdybysme museli rozšířit rozsah proj
 **Marketplace:**
 - podpora prohlížeče Chrome na desktopu i mobilu, responsivní design
 
-## Návrh architektury
+## Nástřel architektury
 
-TBD
+Nákres ukazuje základní možnosti jak by mohla architektura projektu vypadat. Není to finální návrh - jenom inspirace.
+![architektura](img/architektura-nakres.png)
