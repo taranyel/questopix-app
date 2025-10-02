@@ -36,6 +36,21 @@ Mobilní aplikace vznikla nezávisle na tomto projektu v rámci bakalářské pr
 Ukázka aplikace na mobilu:
 ![app](img/questopix-app.png)
 
+**Mobilní aplikace se v tomto projektu neřeší!**
+
+### Existující systémy
+- [ActionBound](https://en.actionbound.com/) - asi nejlepší řešení
+- [Navicup](https://navicup.com/)
+- [Wherigo](https://wherigo.com/) - staré, neudržované, hodně možností
+- [Our Treasure Hunt](https://www.ourtreasurehunt.com/home)
+- [PlayTours](https://www.playtours.app/)
+- [Turf Hunt / Locatify](https://locatify.com/)
+- [Moove Team](https://mooveteam.com/)
+- [espoto](https://espoto.com/en/homepage)
+- [Goosechase](https://goosechase.com/what-is-an-ixp)
+- [Scavify](https://www.scavify.com/)
+- [Loquiz](https://loquiz.com/)
+
 ## Nástřel analýzy
 
 ### Business cíle
