@@ -1,0 +1,360 @@
+openapi: "3.0.0"
+info:
+  title: Questopix application
+  version: 0.0.1
+
+paths:
+  /healthcheck:
+    get:
+      summary: Healthcheck
+      operationId: healthcheck
+      responses:
+        '200':
+          description: OK
+
+  /games:
+    get:
+      summary: Retrieve all games
+      operationId: getAllGames
+      parameters:
+        - name: createdBy
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Name of the game creator
+          example: "Jan"
+      responses:
+        '200':
+          description: OK
+          content:
+            multipart/form-data:
+              schema:
+                $ref: '#/components/schemas/AllGamesResponse'
+
+    post:
+      summary: Create a new game
+      operationId: createGame
+      parameters:
+        - $ref: '#/components/parameters/Authorization'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Game'
+      responses:
+        '201':
+          description: CREATED
+          content:
+            multipart/form-data:
+              schema:
+                $ref: '#/components/schemas/GameResponse'
+
+  /games/{game_id}:
+    get:
+      summary: Retrieve game by id
+      operationId: getGame
+      parameters:
+        - $ref: '#/components/parameters/Authorization'
+        - name: game_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            pattern: '[1-9]+'
+      responses:
+        '200':
+          description: OK
+          content:
+            multipart/form-data:
+              schema:
+                $ref: '#/components/schemas/GameResponse'
+
+    put:
+      summary: Update game
+      operationId: updateGame
+      parameters:
+        - $ref: '#/components/parameters/Authorization'
+        - name: game_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            pattern: '[1-9]+'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Game'
+      responses:
+        '200':
+          description: OK
+          content:
+            multipart/form-data:
+              schema:
+                $ref: '#/components/schemas/GameResponse'
+
+    patch:
+      summary: Change game state
+      operationId: changeGameState
+      parameters:
+        - $ref: '#/components/parameters/Authorization'
+        - name: game_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            pattern: '[1-9]+'
+        - name: isPublished
+          in: query
+          required: true
+          schema:
+            type: boolean
+        - name: isPublic
+          in: query
+          required: true
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            multipart/form-data:
+              schema:
+                $ref: '#/components/schemas/GameResponse'
+
+    delete:
+      summary: Delete game by id
+      operationId: deleteGame
+      parameters:
+        - $ref: '#/components/parameters/Authorization'
+        - name: game_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            pattern: '[1-9]+'
+      responses:
+        '204':
+          description: NO CONTENT
+
+  /profile:
+    get:
+      summary: Retrieve current user information
+      operationId: getCurrentUser
+      parameters:
+        - $ref: '#/components/parameters/Authorization'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPrivate'
+
+  /profile/games:
+    get:
+      summary: Retrieve all games created by current user
+      operationId: getCreatedGames
+      parameters:
+        - $ref: '#/components/parameters/Authorization'
+      responses:
+        '200':
+          description: OK
+          content:
+            multipart/form-data:
+              schema:
+                $ref: '#/components/schemas/AllGamesResponse'
+
+components:
+  parameters:
+    Authorization:
+      in: header
+      name: Authorization
+      required: true
+      schema:
+        type: string
+
+  schemas:
+    AllGamesResponse:
+      type: object
+      properties:
+        games:
+          type: array
+          items:
+            $ref: '#/components/schemas/GameOverviewResponse'
+
+    GameOverviewResponse:
+      type: object
+      properties:
+        creator:
+          $ref: '#/components/schemas/UserPublic'
+        game:
+          $ref: '#/components/schemas/GameOverview'
+
+    GameResponse:
+      type: object
+      properties:
+        creator:
+          $ref: '#/components/schemas/UserPublic'
+        game:
+          $ref: '#/components/schemas/Game'
+
+    UserPublic:
+      description: Public information about user
+      type: object
+      properties:
+        userId:
+          type: integer
+        username:
+          type: string
+
+    UserPrivate:
+      description: Private information about user
+      type: object
+      properties:
+        userId:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        username:
+          type: string
+        email:
+          type: string
+
+    GameOverview:
+      type: object
+      properties:
+        gameId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        coverImage:
+          type: string
+          format: binary
+        startText:
+          type: string
+        endText:
+          type: string
+        expectedDuration:
+          type: string
+        mentalDifficulty:
+          type: integer
+        physicalDifficulty:
+          type: integer
+        isPublic:
+          type: boolean
+        isPublished:
+          type: boolean
+
+    Game:
+      type: object
+      properties:
+        gameId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        coverImage:
+          type: string
+          format: binary
+        startText:
+          type: string
+        endText:
+          type: string
+        expectedDuration:
+          type: string
+        mentalDifficulty:
+          type: integer
+        physicalDifficulty:
+          type: integer
+        isPublic:
+          type: boolean
+        isPublished:
+          type: boolean
+        stages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Stage'
+
+    Stage:
+      type: object
+      properties:
+        stageId:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        image:
+          type: string
+          format: binary
+        stageType:
+          $ref: '#/components/schemas/StageType'
+        order:
+          type: integer
+        location:
+            $ref: '#/components/schemas/Location'
+        actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Action'
+
+    Location:
+      type: object
+      properties:
+        locationId:
+          type: integer
+        coordinates:
+          type: array
+          items:
+            $ref: '#/components/schemas/Coordinate'
+
+    Coordinate:
+      type: object
+      properties:
+        coordinateId:
+          type: integer
+        latitude:
+          type: number
+        longitude:
+          type: number
+
+    Action:
+      type: object
+      properties:
+        actionId:
+          type: integer
+        content:
+          type: string
+        scoreChange:
+          type: integer
+        actionType:
+          $ref: '#/components/schemas/ActionType'
+        order:
+          type: integer
+
+    StageType:
+      type: string
+      enum:
+        - FIND_PLACE
+        - MISSION
+        - QUIZ
+
+    ActionType:
+      type: string
+      enum:
+        - TEXT
+        - IMAGE
+        - BUTTON
+        - QUESTION
+        - MULTICHOICE
+        - TAKE_PICTURE
+        - DISTANCE
