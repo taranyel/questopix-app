@@ -40,14 +40,14 @@ paths:
       requestBody:
         required: true
         content:
-          multipart/form-data:
+          application/json:
             schema:
               $ref: '#/components/schemas/Game'
       responses:
         '201':
           description: CREATED
           content:
-            multipart/form-data:
+            application/json:
               schema:
                 $ref: '#/components/schemas/GameResponse'
 
