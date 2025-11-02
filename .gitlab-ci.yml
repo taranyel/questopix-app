@@ -1,0 +1,23 @@
+image: maven:3.9-eclipse-temurin-21
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push"
+
+stages:
+  - build
+  - deploy
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+build:
+  stage: build
+  script:
+    - echo "Building project..."
+    - cd backend
+    - mvn -B clean package
+  artifacts:
+    paths:
+      - backend
