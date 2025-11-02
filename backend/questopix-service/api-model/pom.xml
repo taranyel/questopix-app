@@ -42,12 +42,9 @@
                                 ApiUtil.java
                             </supportingFilesToGenerate>
                             <configOptions>
-                                <delegatePattern>true</delegatePattern>
+                                <useSpringSecurity>true</useSpringSecurity>
                                 <interfaceOnly>true</interfaceOnly>
                             </configOptions>
-                            <globalProperties>
-                                <skipFormModel>false</skipFormModel>
-                            </globalProperties>
                         </configuration>
                     </execution>
                 </executions>

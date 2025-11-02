@@ -28,7 +28,7 @@ paths:
         '200':
           description: OK
           content:
-            multipart/form-data:
+            application/json:
               schema:
                 $ref: '#/components/schemas/AllGamesResponse'
 
@@ -42,7 +42,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Game'
+              $ref: '#/components/schemas/GameRequest'
       responses:
         '201':
           description: CREATED
@@ -67,7 +67,7 @@ paths:
         '200':
           description: OK
           content:
-            multipart/form-data:
+            application/json:
               schema:
                 $ref: '#/components/schemas/GameResponse'
 
@@ -85,14 +85,14 @@ paths:
       requestBody:
         required: true
         content:
-          multipart/form-data:
+          application/json:
             schema:
-              $ref: '#/components/schemas/Game'
+              $ref: '#/components/schemas/GameRequest'
       responses:
         '200':
           description: OK
           content:
-            multipart/form-data:
+            application/json:
               schema:
                 $ref: '#/components/schemas/GameResponse'
 
@@ -121,7 +121,7 @@ paths:
         '200':
           description: OK
           content:
-            multipart/form-data:
+            application/json:
               schema:
                 $ref: '#/components/schemas/GameResponse'
 
@@ -164,7 +164,7 @@ paths:
         '200':
           description: OK
           content:
-            multipart/form-data:
+            application/json:
               schema:
                 $ref: '#/components/schemas/AllGamesResponse'
 
@@ -193,6 +193,12 @@ components:
           $ref: '#/components/schemas/UserPublic'
         game:
           $ref: '#/components/schemas/GameOverview'
+
+    GameRequest:
+      type: object
+      properties:
+        game:
+          $ref: '#/components/schemas/Game'
 
     GameResponse:
       type: object
@@ -264,7 +270,7 @@ components:
           type: string
         coverImage:
           type: string
-          format: binary
+          format: base64
         startText:
           type: string
         endText:
@@ -295,7 +301,7 @@ components:
           type: string
         image:
           type: string
-          format: binary
+          format: base64
         stageType:
           $ref: '#/components/schemas/StageType'
         order:

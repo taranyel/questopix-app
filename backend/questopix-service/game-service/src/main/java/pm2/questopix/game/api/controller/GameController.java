@@ -9,7 +9,7 @@ import pm2.questopix.game.domain.dto.GameDomainRequest;
 import pm2.questopix.game.domain.dto.GameDomainResponse;
 import pm2.questopix.game.domain.service.GameService;
 import pm2.questopix.openapi.api.GamesApi;
-import pm2.questopix.openapi.model.Game;
+import pm2.questopix.openapi.model.GameRequest;
 import pm2.questopix.openapi.model.GameResponse;
 
 @RestController
@@ -19,8 +19,9 @@ public class GameController implements GamesApi {
     private final GameService gameService;
 
     @Override
-    public ResponseEntity<GameResponse> createGame(String authorization, Game game) {
-        GameDomainRequest gameDomainRequest = gameApiMapper.toGameDomainRequest(game, authorization);
+    public ResponseEntity<GameResponse> createGame(String authorization, GameRequest gameRequest) {
+
+        GameDomainRequest gameDomainRequest = gameApiMapper.toGameDomainRequest(gameRequest.getGame(), authorization);
         GameDomainResponse gameDomainResponse = gameService.createGame(gameDomainRequest);
         GameResponse gameResponse = gameApiMapper.toGameResponse(gameDomainResponse);
         return new ResponseEntity<>(gameResponse, HttpStatus.OK);
