@@ -21,7 +21,7 @@ spring:
     database: postgresql
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     open-in-view: false
-    generate-ddl: false
+    generate-ddl: true
 
   security:
     oauth2:
@@ -30,8 +30,5 @@ spring:
           issuer-uri: http://localhost:8080/realms/questopix
         opaque-token:
           introspection-uri: http://localhost:8080/realms/questopix/protocol/openid-connect/token/introspect
-          client-id: ${client_id}
-          client-secret: ${client_secret}
-
-  liquibase:
-    change-log: classpath:/db/changelog/db-changelog-master.xml
+          client-id: ${client-id}
+          client-secret: ${client-secret}
