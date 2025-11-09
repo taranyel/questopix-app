@@ -21,6 +21,3 @@ spring:
           batch_size: 50
           lob:
             non_contextual_creation: true
-
-  liquibase:
-    change-log: classpath:/db/changelog/db.changelog-master.xml
