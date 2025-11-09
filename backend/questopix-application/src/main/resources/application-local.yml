@@ -1,0 +1,19 @@
+#apllication-local.yml
+spring:
+  datasource:
+    # for local development, connect to local postgres db
+    url: jdbc:postgresql://localhost:5432/questopix
+    driver-class-name: org.postgresql.Driver
+    username: ${db-username}
+    password: ${db-password}
+
+  security:
+    oauth2:
+      # this connects to docker keycloak instance from outside the docker network
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/questopix
+        opaque-token:
+          introspection-uri: http://localhost:8080/realms/questopix/protocol/openid-connect/token/introspect
+          client-id: ${client_id}
+          client-secret: ${client_secret}

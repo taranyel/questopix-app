@@ -1,6 +1,24 @@
 # Questopix Backend
 
+## Running app with Docker
+
+1. Make sure you have Docker installed on your machine.
+2. For running it either go to ```docker-compose.yml``` and run service or you can do it with this command:
+   <br>```docker compose up --build```</br>
+
+All services come with healthchecks so the startup is a bit longer.
+
+### Keycloak 
+
+I preconfigured Keycloak with keycloak/realm-export.json file
+- Check it out for more information about realm configuration. <b>It has preconfigured public and private client and user.</b>
+- This configuration is used with the docker-configured service in docker-compose.yml file.
+
+
+
 ## How to run and test backend application on local environment
+
+<b>IMPORTANT! For local run please use local config (```application-local.yml```) with the following VM option ```-Dspring.profiles.active=local``` </b>
 
 1. ### Maven
 
