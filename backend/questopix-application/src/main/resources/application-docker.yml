@@ -1,0 +1,21 @@
+#apllication-docker.yml
+spring:
+  datasource:
+    # for docker profile, connect to postgres db container
+    url: jdbc:postgresql://postgres-db:5432/questopix_db
+    driver-class-name: org.postgresql.Driver
+  # DON'T PUT SECRETS HERE IN REAL APPLICATIONS, USE .env OR SECRET MANAGER INSTEAD
+    username: postgres
+    password: postgres
+
+  security:
+    oauth2:
+      # this connects to keycloak container from within the docker network
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8080/realms/questopix
+        opaque-token:
+          introspection-uri: http://keycloak:8080/realms/questopix/protocol/openid-connect/token/introspect
+          # for testing purpose only, DON'T PUT SECRETS HERE IN REAL APPLICATIONS, USE .env OR SECRET MANAGER INSTEAD
+          client-id: questopix-backend
+          client-secret: secret

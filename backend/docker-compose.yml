@@ -1,0 +1,63 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.1
+    container_name: keycloak
+    ports:
+      - "8080:8080"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    # imports a testing realm on startup, it has all necessary things for testing preconfigured
+    volumes:
+      - ./keycloak/test-realm.json:/opt/keycloak/data/import/test-realm.json
+    command: start-dev --import-realm --health-enabled=true
+    # healthcheck is mandatory for depends_on with condition: service_healthy
+    healthcheck:
+      test: [ "CMD-SHELL", "{ printf 'HEAD /health/ready HTTP/1.0\r\n\r\n' >&0; grep -q 'HTTP/1.0 200'; } 0<>/dev/tcp/localhost/8080" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+
+  postgres-db:
+    image: postgres:latest
+    restart: always
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: questopix_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 3s
+      retries: 10
+    ports:
+      - "5500:5432"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: spring-app
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      # db for app (docker profile)
+      #SPRING_DATASOURCE_URL: jdbc:postgresql://db-app-postgres:5432/questopix_db
+      # testing acc
+      #SPRING_DATASOURCE_USERNAME: postgres
+      #SPRING_DATASOURCE_PASSWORD: postgres
+      # keycloak issuer
+      #OIDC_ISSUER_URI: http://keycloak:8080/realms/questopix-test
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+
+volumes:
+  db_data_new:
