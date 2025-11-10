@@ -13,6 +13,15 @@ All services come with healthchecks so the startup is a bit longer.
 I preconfigured Keycloak with keycloak/realm-export.json file
 - Check it out for more information about realm configuration. <b>It has preconfigured public and private client and user.</b>
 - This configuration is used with the docker-configured service in docker-compose.yml file.
+- How to get access token:
+  ![postman](../img/access-token.png)
+
+- Callback URL: https://oauth.pstmn.io/v1/callback
+- Auth URL: http://localhost:8080/realms/questopix/protocol/openid-connect/auth
+- Access Token URL: http://localhost:8080/realms/questopix/protocol/openid-connect/token
+- Client ID: questopix-frontend
+- Client Secret: leave blank
+- Scope: openid profile email
 
 
 
@@ -58,28 +67,9 @@ I preconfigured Keycloak with keycloak/realm-export.json file
 4. ### PostgreSQL
 
     For database connection you have to install PostgreSQL and run pgAdmin4, use this link https://www.postgresql.org/download/.
-    In pgAdmin4 set your postgres username and password then create a new database, name it ```questopix```.
+    In pgAdmin4 set your postgres username and password then create a new database, name it ```questopix_db```.
 
-5. ### Keycloak/Authorization
-
-   1. Open keycloak on http://localhost:8080
-   2. Sign in with <b>admin/admin</b> credentials
-   3. Click on the drop-down menu on the left sight -> Create realm. Create a new realm with name ```questopix```.
-   4. Choose the new realm from drop down-menu, go to Clients -> Create client. Enter ```questopix-client``` as Client ID and ```questopix``` as Name. Click Next.
-   5. Turn on Client authentication and check Service accounts roles. Click Next. Click on Save.
-   6. Go to Realm settings -> Login, turn on everything in Login screen customization, turn on Login with email in Email settings part.
-   7. Now you can create a new user either manually through the Users -> Add user or on http://localhost:8080/realms/questopix/account.
-   8. Go to Clients -> questopix-client -> Credentials and copy Client Secret value. 
-   9. Go to postman and create new POST request just like on this picture.
-   URL: http://localhost:8080/realms/questopix/protocol/openid-connect/token. Enter client_secret from the previous step and username/password from the step vii.
-   Send a request, you will receive an access token and refresh token.
-   <br></br>
-   ![postman](../img/jwt.png)
-   10. If your token has expired you have to refresh it with your refresh token, send new request as displayed here.
-   <br></br>
-   ![postman](../img/refresh-token.png)
-
-6. ### Build and run application
+5. ### Build and run application
 
     Firstly trigger maven build with this command in ```/backend``` directory:
     <br>```mvn clean install```</br>
@@ -89,5 +79,5 @@ I preconfigured Keycloak with keycloak/realm-export.json file
     <br></br>
     <br><b>If you use Intellij Idea, you can pass these JVM arguments to the run configuration.</b>
     To access backend protected endpoints add an ```Authorization``` header to your request and set the value like this ```Bearer your_access_token```.
-    In Postman you can set Auth Type to <b>Bearer Token</b> in the Authorization tab and pass your token there without "Bearer" prefix. 
+    In Postman you can set Auth Type to <b>OAuth 2.0</b> in the Authorization tab and pass your token there. 
    
