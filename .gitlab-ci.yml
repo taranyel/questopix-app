@@ -1,23 +1,35 @@
-image: maven:3.9-eclipse-temurin-21
+  workflow:
+    rules:
+      - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
-workflow:
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_PIPELINE_SOURCE == "push"
+  stages:
+    - build
+    - test
+    - deploy
 
-stages:
-  - build
-  - deploy
+  variables:
+    MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
 
-variables:
-  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+  build-backend:
+    image: maven:3.9-eclipse-temurin-21
+    stage: build
+    script:
+      - echo "Building backend..."
+      - cd backend
+      - mvn -B clean package
+    artifacts:
+      paths:
+        - backend/questopix-application/target/*.jar
 
-build:
-  stage: build
-  script:
-    - echo "Building project..."
-    - cd backend
-    - mvn -B clean package
-  artifacts:
-    paths:
-      - backend
+  build-frontend:
+    image: node:20
+    stage: build
+    script:
+      - echo "Building frontend..."
+      - cd frontend
+      - npm install
+      - npm run build
+    artifacts:
+      paths:
+        - frontend/build/
