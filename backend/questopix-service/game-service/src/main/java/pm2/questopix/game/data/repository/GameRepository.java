@@ -4,7 +4,11 @@ import org.springframework.stereotype.Repository;
 import pm2.questopix.game.domain.dto.GameDataRequest;
 import pm2.questopix.game.domain.dto.GameDataResponse;
 
+import java.util.UUID;
+
 @Repository
 public interface GameRepository {
     GameDataResponse createGame(GameDataRequest gameDataRequest);
+
+    GameDataResponse getGame(UUID gameId);
 }

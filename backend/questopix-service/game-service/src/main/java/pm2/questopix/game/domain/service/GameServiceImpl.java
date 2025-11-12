@@ -1,24 +1,56 @@
 package pm2.questopix.game.domain.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import pm2.questopix.game.data.entity.GameDataEntity;
 import pm2.questopix.game.data.repository.GameRepository;
 import pm2.questopix.game.domain.dto.GameDataRequest;
 import pm2.questopix.game.domain.dto.GameDataResponse;
 import pm2.questopix.game.domain.dto.GameDomainRequest;
 import pm2.questopix.game.domain.dto.GameDomainResponse;
+import pm2.questopix.game.domain.dto.GameIdDomainRequest;
 import pm2.questopix.game.domain.mapper.GameDomainMapper;
+import pm2.questopix.shared.JWTDecoder;
+import pm2.questopix.shared.UserInfo;
 
 @Service
 @RequiredArgsConstructor
 public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
     private final GameDomainMapper gameDomainMapper;
+    private final JWTDecoder jwtDecoder;
 
     @Override
     public GameDomainResponse createGame(GameDomainRequest gameDomainRequest) {
         GameDataRequest gameDataRequest = gameDomainMapper.toGameDataRequest(gameDomainRequest);
-        GameDataResponse gameDataResponse =  gameRepository.createGame(gameDataRequest);
+        GameDataResponse gameDataResponse = gameRepository.createGame(gameDataRequest);
+        return gameDomainMapper.toGameDomainResponse(gameDataResponse);
+    }
+
+    @Override
+    public GameDomainResponse getGame(GameIdDomainRequest request) {
+        GameDataResponse gameDataResponse = gameRepository.getGame(request.getGameId());
+        GameDataEntity fetchedGame = gameDataResponse.getGame();
+
+        if (fetchedGame == null) {
+            throw new EntityNotFoundException("Game not found");
+        }
+
+        if (fetchedGame.getIsPublic()) {
+            return gameDomainMapper.toGameDomainResponse(gameDataResponse);
+        }
+
+        if (request.getAuthorization() == null) {
+            throw new AccessDeniedException("You do not have permission to access this game");
+        }
+
+        UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(request.getAuthorization());
+        if (!fetchedGame.getIsPublic() && !userInfo.getUsername().equals(fetchedGame.getCreatorUsername())) {
+            throw new AccessDeniedException("You do not have permission to access this game");
+        }
+
         return gameDomainMapper.toGameDomainResponse(gameDataResponse);
     }
 }
