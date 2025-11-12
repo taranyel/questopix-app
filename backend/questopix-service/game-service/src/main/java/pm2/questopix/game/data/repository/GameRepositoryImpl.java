@@ -5,7 +5,9 @@ import org.springframework.stereotype.Service;
 import pm2.questopix.game.data.entity.GameDataEntity;
 import pm2.questopix.game.domain.dto.GameDataRequest;
 import pm2.questopix.game.domain.dto.GameDataResponse;
+import pm2.questopix.game.domain.dto.entity.AllGamesDataResponse;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -27,5 +29,23 @@ public class GameRepositoryImpl implements GameRepository {
         GameDataResponse gameDataResponse = new GameDataResponse();
         gameDataResponse.setGame(gameDataEntity);
         return gameDataResponse;
+    }
+
+    @Override
+    public AllGamesDataResponse getAllGamesByCreatorUsername(String username) {
+        List<GameDataEntity> gameDataEntityList = gameJpaRepository.findAllByCreatorUsername(username);
+        return createAllGamesDataResponse(gameDataEntityList);
+    }
+
+    @Override
+    public AllGamesDataResponse getAllPublicGames() {
+        List<GameDataEntity> gameDataEntityList = gameJpaRepository.findAllByIsPublicTrue();
+        return createAllGamesDataResponse(gameDataEntityList);
+    }
+
+    private AllGamesDataResponse createAllGamesDataResponse(List<GameDataEntity> gameDataEntityList) {
+        AllGamesDataResponse allGamesDataResponse = new AllGamesDataResponse();
+        allGamesDataResponse.setGames(gameDataEntityList);
+        return allGamesDataResponse;
     }
 }

@@ -17,6 +17,11 @@ paths:
       summary: Retrieve all games
       operationId: getAllGames
       parameters:
+        - name: Authorization
+          in: header
+          required: false
+          schema:
+            type: string
         - name: createdBy
           in: query
           required: false
@@ -424,7 +429,6 @@ components:
           type: string
         coverImage:
           type: string
-          format: binary
         startText:
           type: string
         endText:
@@ -451,7 +455,6 @@ components:
           type: string
         coverImage:
           type: string
-          format: base64
         startText:
           type: string
         endText:
