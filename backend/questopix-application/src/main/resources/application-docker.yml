@@ -12,8 +12,6 @@ spring:
     oauth2:
       # this connects to keycloak container from within the docker network
       resourceserver:
-        jwt:
-          issuer-uri: http://keycloak:8080/realms/questopix
         opaque-token:
           introspection-uri: http://keycloak:8080/realms/questopix/protocol/openid-connect/token/introspect
           # for testing purpose only, DON'T PUT SECRETS HERE IN REAL APPLICATIONS, USE .env OR SECRET MANAGER INSTEAD

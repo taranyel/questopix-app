@@ -5,6 +5,10 @@
   "loginWithEmailAllowed": true,
   "resetPasswordAllowed": true,
   "rememberMe": true,
+  "eventsListeners": [
+    "jboss-logging",
+    "registration-provider"
+  ],
   "clients": [
     {
       "clientId": "questopix-frontend",
