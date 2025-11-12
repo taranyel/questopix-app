@@ -16,9 +16,10 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/games").authenticated()
-                        .requestMatchers("/games/**").authenticated()
+                        .requestMatchers(HttpMethod.PUT,"/games/**").authenticated()
+                        .requestMatchers(HttpMethod.PATCH,"/games/**").authenticated()
+                        .requestMatchers(HttpMethod.DELETE,"/games/**").authenticated()
                         .requestMatchers("/profile").authenticated()
-                        .requestMatchers("/profile/**").authenticated()
                         .anyRequest().permitAll()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2

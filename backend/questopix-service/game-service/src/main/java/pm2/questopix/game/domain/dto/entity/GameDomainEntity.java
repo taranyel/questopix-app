@@ -13,7 +13,7 @@ public class GameDomainEntity {
     private String coverImage;
     private String startText;
     private String endText;
-    private Integer expectedDuration;
+    private String expectedDuration;
     private Integer mentalDifficulty;
     private Integer physicalDifficulty;
     private Boolean isPublic;

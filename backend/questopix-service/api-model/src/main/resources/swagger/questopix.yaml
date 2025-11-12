@@ -97,12 +97,16 @@ paths:
       summary: Retrieve game by id
       operationId: getGame
       parameters:
-        - $ref: '#/components/parameters/Authorization'
+        - name: Authorization
+          in: header
+          required: false
+          schema:
+            type: string
         - name: game_id
           in: path
           required: true
           schema:
-            type: integer
+            type: string
             pattern: '[1-9]+'
       responses:
         '200':
@@ -145,7 +149,7 @@ paths:
           in: path
           required: true
           schema:
-            type: integer
+            type: string
             pattern: '[1-9]+'
       requestBody:
         required: true
@@ -194,7 +198,7 @@ paths:
           in: path
           required: true
           schema:
-            type: integer
+            type: string
             pattern: '[1-9]+'
         - name: isPublished
           in: query
@@ -247,7 +251,7 @@ paths:
           in: path
           required: true
           schema:
-            type: integer
+            type: string
             pattern: '[1-9]+'
       responses:
         '204':
@@ -495,6 +499,8 @@ components:
       properties:
         locationId:
           type: integer
+        description:
+          type: string
         coordinates:
           type: array
           items:

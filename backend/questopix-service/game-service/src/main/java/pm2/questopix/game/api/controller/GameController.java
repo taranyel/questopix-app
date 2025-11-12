@@ -7,10 +7,13 @@ import org.springframework.web.bind.annotation.RestController;
 import pm2.questopix.game.api.mapper.GameApiMapper;
 import pm2.questopix.game.domain.dto.GameDomainRequest;
 import pm2.questopix.game.domain.dto.GameDomainResponse;
+import pm2.questopix.game.domain.dto.GameIdDomainRequest;
 import pm2.questopix.game.domain.service.GameService;
 import pm2.questopix.openapi.api.GamesApi;
 import pm2.questopix.openapi.model.GameRequest;
 import pm2.questopix.openapi.model.GameResponse;
+
+import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
@@ -23,6 +26,14 @@ public class GameController implements GamesApi {
 
         GameDomainRequest gameDomainRequest = gameApiMapper.toGameDomainRequest(gameRequest.getGame(), authorization);
         GameDomainResponse gameDomainResponse = gameService.createGame(gameDomainRequest);
+        GameResponse gameResponse = gameApiMapper.toGameResponse(gameDomainResponse);
+        return new ResponseEntity<>(gameResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<GameResponse> getGame(String gameId, String authorization) {
+        GameIdDomainRequest gameIdDomainRequest = gameApiMapper.toGetGameDomainRequest(UUID.fromString(gameId), authorization);
+        GameDomainResponse gameDomainResponse = gameService.getGame(gameIdDomainRequest);
         GameResponse gameResponse = gameApiMapper.toGameResponse(gameDomainResponse);
         return new ResponseEntity<>(gameResponse, HttpStatus.OK);
     }

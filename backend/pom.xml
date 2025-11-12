@@ -12,6 +12,7 @@
         <module>questopix-application</module>
         <module>questopix-service</module>
         <module>questopix-service/api-model</module>
+        <module>questopix-service/shared</module>
         <module>keycloak</module>
     </modules>
     <packaging>pom</packaging>
