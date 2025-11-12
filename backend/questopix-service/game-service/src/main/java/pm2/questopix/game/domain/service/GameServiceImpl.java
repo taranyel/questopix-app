@@ -6,14 +6,17 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import pm2.questopix.game.data.entity.GameDataEntity;
 import pm2.questopix.game.data.repository.GameRepository;
+import pm2.questopix.game.domain.dto.GameDomainResponse;
+import pm2.questopix.game.domain.dto.GameDomainRequest;
 import pm2.questopix.game.domain.dto.GameDataRequest;
 import pm2.questopix.game.domain.dto.GameDataResponse;
-import pm2.questopix.game.domain.dto.GameDomainRequest;
-import pm2.questopix.game.domain.dto.GameDomainResponse;
 import pm2.questopix.game.domain.dto.GameIdDomainRequest;
+import pm2.questopix.game.domain.dto.AllGamesDomainResponse;
+import pm2.questopix.game.domain.dto.entity.AllGamesDataResponse;
 import pm2.questopix.game.domain.mapper.GameDomainMapper;
 import pm2.questopix.shared.JWTDecoder;
 import pm2.questopix.shared.UserInfo;
+
 
 @Service
 @RequiredArgsConstructor
@@ -52,5 +55,17 @@ public class GameServiceImpl implements GameService {
         }
 
         return gameDomainMapper.toGameDomainResponse(gameDataResponse);
+    }
+
+    @Override
+    public AllGamesDomainResponse getAllGames(String authorization) {
+        AllGamesDataResponse allGamesDataResponse;
+        if (authorization == null) {
+            allGamesDataResponse = gameRepository.getAllPublicGames();
+        } else {
+            UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(authorization);
+            allGamesDataResponse = gameRepository.getAllGamesByCreatorUsername(userInfo.getUsername());
+        }
+       return gameDomainMapper.toAllGamesDomainResponse(allGamesDataResponse);
     }
 }

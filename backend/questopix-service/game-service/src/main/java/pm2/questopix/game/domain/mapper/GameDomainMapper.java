@@ -9,7 +9,10 @@ import pm2.questopix.game.domain.dto.GameDomainResponse;
 import pm2.questopix.game.domain.dto.GameDataRequest;
 import pm2.questopix.game.domain.dto.GameDataResponse;
 import pm2.questopix.game.domain.dto.entity.ActionDomainEntity;
+import pm2.questopix.game.domain.dto.entity.AllGamesDataResponse;
 import pm2.questopix.game.domain.dto.entity.StageDomainEntity;
+import pm2.questopix.game.domain.dto.AllGamesDomainResponse;
+
 
 @Mapper(componentModel = "spring")
 public interface GameDomainMapper {
@@ -28,4 +31,6 @@ public interface GameDomainMapper {
 
     @Mapping(target = "order", source = "actionOrder")
     ActionDomainEntity toActionDomainEntity(ActionDataEntity actionDataEntity);
+
+    AllGamesDomainResponse toAllGamesDomainResponse(AllGamesDataResponse allGamesDataResponse);
 }

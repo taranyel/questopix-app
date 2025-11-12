@@ -5,11 +5,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 import pm2.questopix.game.api.mapper.GameApiMapper;
+import pm2.questopix.game.domain.dto.AllGamesDomainResponse;
 import pm2.questopix.game.domain.dto.GameDomainRequest;
 import pm2.questopix.game.domain.dto.GameDomainResponse;
 import pm2.questopix.game.domain.dto.GameIdDomainRequest;
 import pm2.questopix.game.domain.service.GameService;
 import pm2.questopix.openapi.api.GamesApi;
+import pm2.questopix.openapi.model.AllGamesResponse;
 import pm2.questopix.openapi.model.GameRequest;
 import pm2.questopix.openapi.model.GameResponse;
 
@@ -36,5 +38,12 @@ public class GameController implements GamesApi {
         GameDomainResponse gameDomainResponse = gameService.getGame(gameIdDomainRequest);
         GameResponse gameResponse = gameApiMapper.toGameResponse(gameDomainResponse);
         return new ResponseEntity<>(gameResponse, HttpStatus.OK);
+    }
+
+    @Override
+    public ResponseEntity<AllGamesResponse> getAllGames(String authorization, String createdBy) {
+        AllGamesDomainResponse allGamesDomainResponse = gameService.getAllGames(authorization);
+        AllGamesResponse allGamesResponse = gameApiMapper.toAllGamesResponse(allGamesDomainResponse);
+        return new ResponseEntity<>(allGamesResponse, HttpStatus.OK);
     }
 }
