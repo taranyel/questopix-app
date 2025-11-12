@@ -11,8 +11,6 @@ spring:
     oauth2:
       # this connects to docker keycloak instance from outside the docker network
       resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8080/realms/questopix
         opaque-token:
           introspection-uri: http://localhost:8080/realms/questopix/protocol/openid-connect/token/introspect
           client-id: ${client-id}

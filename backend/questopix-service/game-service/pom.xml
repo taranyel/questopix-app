@@ -16,12 +16,6 @@
     <dependencies>
         <dependency>
             <groupId>pm2.questopix</groupId>
-            <artifactId>user-service</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>pm2.questopix</groupId>
             <artifactId>api-model</artifactId>
             <version>1.0-SNAPSHOT</version>
             <scope>compile</scope>
