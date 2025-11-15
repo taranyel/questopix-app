@@ -17,6 +17,9 @@ import pm2.questopix.game.domain.mapper.GameDomainMapper;
 import pm2.questopix.shared.JWTDecoder;
 import pm2.questopix.shared.UserInfo;
 
+import java.util.Objects;
+import java.util.UUID;
+
 
 @Service
 @RequiredArgsConstructor
@@ -66,6 +69,25 @@ public class GameServiceImpl implements GameService {
             UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(authorization);
             allGamesDataResponse = gameRepository.getAllGamesByCreatorUsername(userInfo.getUsername());
         }
-       return gameDomainMapper.toAllGamesDomainResponse(allGamesDataResponse);
+        return gameDomainMapper.toAllGamesDomainResponse(allGamesDataResponse);
+    }
+
+    @Override
+    public GameDomainResponse updateGame(GameDomainRequest request, String gameId) {
+        UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(request.getAuthorization());
+        GameDataResponse existingGameResponse = gameRepository.getGame(UUID.fromString(gameId));
+
+        if (existingGameResponse == null) {
+            throw new EntityNotFoundException("Game with id " + gameId + " was not found");
+        }
+
+        if (!Objects.equals(gameId, request.getGame().getGameId().toString())
+                || !Objects.equals(existingGameResponse.getGame().getCreatorUsername(), userInfo.getUsername())) {
+            throw new AccessDeniedException("You do not have permission to update this game");
+        }
+
+        GameDataRequest gameDataRequest = gameDomainMapper.toGameDataRequest(request);
+        GameDataResponse gameDataResponse = gameRepository.updateGame(gameDataRequest);
+        return gameDomainMapper.toGameDomainResponse(gameDataResponse);
     }
 }
