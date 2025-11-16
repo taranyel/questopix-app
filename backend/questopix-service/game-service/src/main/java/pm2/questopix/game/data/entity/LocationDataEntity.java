@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -25,5 +26,5 @@ public class LocationDataEntity {
 
   @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
   @JoinColumn(name = "location_id")
-  private List<CoordinateDataEntity> coordinates;
+  private List<CoordinateDataEntity> coordinates = new ArrayList<>();
 }

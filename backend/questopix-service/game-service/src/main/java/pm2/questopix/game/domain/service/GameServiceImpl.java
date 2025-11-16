@@ -90,4 +90,26 @@ public class GameServiceImpl implements GameService {
         GameDataResponse gameDataResponse = gameRepository.updateGame(gameDataRequest);
         return gameDomainMapper.toGameDomainResponse(gameDataResponse);
     }
+
+    @Override
+    public GameDomainResponse changeGameState(GameIdDomainRequest request, Boolean isPublished, Boolean isPublic) {
+        GameDataResponse existingGameResponse = gameRepository.getGame(request.getGameId());
+        UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(request.getAuthorization());
+        GameDataEntity fetchedGame = existingGameResponse.getGame();
+
+        if (fetchedGame == null) {
+            throw new EntityNotFoundException("Game with id " + request.getGameId() + " was not found");
+        }
+        if (!Objects.equals(fetchedGame.getCreatorUsername(), userInfo.getUsername())) {
+            throw new AccessDeniedException("You do not have permission to change state of this game");
+        }
+
+        fetchedGame.setIsPublic(isPublic);
+        fetchedGame.setIsPublished(isPublished);
+        GameDataRequest gameDataRequest = new GameDataRequest();
+        gameDataRequest.setGame(fetchedGame);
+
+        GameDataResponse gameDataResponse = gameRepository.updateGame(gameDataRequest);
+        return gameDomainMapper.toGameDomainResponse(gameDataResponse);
+    }
 }
