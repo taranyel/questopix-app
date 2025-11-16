@@ -41,7 +41,7 @@ public class GameServiceImpl implements GameService {
         GameDataEntity fetchedGame = gameDataResponse.getGame();
 
         if (fetchedGame == null) {
-            throw new EntityNotFoundException("Game not found");
+            throw new EntityNotFoundException("Game with id " + request.getGameId() + " was not found");
         }
 
         if (fetchedGame.getIsPublic()) {
