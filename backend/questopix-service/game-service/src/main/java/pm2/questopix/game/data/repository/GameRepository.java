@@ -16,4 +16,6 @@ public interface GameRepository {
     AllGamesDataResponse getAllGamesByCreatorUsername(String username);
 
     AllGamesDataResponse getAllPublicGames();
+
+    GameDataResponse updateGame(GameDataRequest gameDataRequest);
 }

@@ -43,6 +43,14 @@ public class GameRepositoryImpl implements GameRepository {
         return createAllGamesDataResponse(gameDataEntityList);
     }
 
+    @Override
+    public GameDataResponse updateGame(GameDataRequest gameDataRequest) {
+        GameDataResponse gameDataResponse = new GameDataResponse();
+        GameDataEntity gameDataEntity = gameJpaRepository.save(gameDataRequest.getGame());
+        gameDataResponse.setGame(gameDataEntity);
+        return gameDataResponse;
+    }
+
     private AllGamesDataResponse createAllGamesDataResponse(List<GameDataEntity> gameDataEntityList) {
         AllGamesDataResponse allGamesDataResponse = new AllGamesDataResponse();
         allGamesDataResponse.setGames(gameDataEntityList);

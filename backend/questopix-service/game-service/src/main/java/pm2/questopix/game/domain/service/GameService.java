@@ -12,4 +12,6 @@ public interface GameService {
     GameDomainResponse getGame(GameIdDomainRequest request);
 
     AllGamesDomainResponse getAllGames(String authorization);
+
+    GameDomainResponse updateGame(GameDomainRequest request, String gameId);
 }
