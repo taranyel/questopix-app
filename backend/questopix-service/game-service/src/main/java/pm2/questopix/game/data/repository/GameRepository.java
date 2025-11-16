@@ -18,4 +18,6 @@ public interface GameRepository {
     AllGamesDataResponse getAllPublicGames();
 
     GameDataResponse updateGame(GameDataRequest gameDataRequest);
+
+    void changeGameState(UUID gameId, Boolean isPublic, Boolean isPublished);
 }
