@@ -14,4 +14,6 @@ public interface GameService {
     AllGamesDomainResponse getAllGames(String authorization);
 
     GameDomainResponse updateGame(GameDomainRequest request, String gameId);
+
+    GameDomainResponse changeGameState(GameIdDomainRequest request, Boolean isPublished, Boolean isPublic);
 }

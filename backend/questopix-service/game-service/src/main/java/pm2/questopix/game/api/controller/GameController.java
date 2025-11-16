@@ -54,4 +54,12 @@ public class GameController implements GamesApi {
         GameResponse gameResponse = gameApiMapper.toGameResponse(gameDomainResponse);
         return new ResponseEntity<>(gameResponse, HttpStatus.OK);
     }
+
+    @Override
+    public ResponseEntity<GameResponse> changeGameState(String authorization, String gameId, Boolean isPublished, Boolean isPublic) {
+        GameIdDomainRequest gameIdDomainRequest = gameApiMapper.toGetGameDomainRequest(UUID.fromString(gameId), authorization);
+        GameDomainResponse gameDomainResponse = gameService.changeGameState(gameIdDomainRequest, isPublished, isPublic);
+        GameResponse gameResponse = gameApiMapper.toGameResponse(gameDomainResponse);
+        return new ResponseEntity<>(gameResponse, HttpStatus.OK);
+    }
 }
