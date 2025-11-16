@@ -51,6 +51,11 @@ public class GameRepositoryImpl implements GameRepository {
         return gameDataResponse;
     }
 
+    @Override
+    public void changeGameState(UUID gameId, Boolean isPublic, Boolean isPublished) {
+        gameJpaRepository.updateIsPublishedAndIsPublic(gameId, isPublic, isPublished);
+    }
+
     private AllGamesDataResponse createAllGamesDataResponse(List<GameDataEntity> gameDataEntityList) {
         AllGamesDataResponse allGamesDataResponse = new AllGamesDataResponse();
         allGamesDataResponse.setGames(gameDataEntityList);

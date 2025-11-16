@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import pm2.questopix.openapi.model.ErrorResponse;
 
+import java.io.UncheckedIOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -81,6 +82,18 @@ public class GameExceptionHandler {
 
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     public ResponseEntity<ErrorResponse> unsupportedMediaTypeException(HttpMediaTypeNotSupportedException e) {
+        logException(e);
+        return new ResponseEntity<>(errorInfo(e), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(UncheckedIOException.class)
+    public ResponseEntity<ErrorResponse> uncheckedIOException(UncheckedIOException e) {
+        logException(e);
+        return new ResponseEntity<>(errorInfo(e), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(IndexOutOfBoundsException.class)
+    public ResponseEntity<ErrorResponse> indexOutOfBoundsException(IndexOutOfBoundsException e) {
         logException(e);
         return new ResponseEntity<>(errorInfo(e), HttpStatus.BAD_REQUEST);
     }
