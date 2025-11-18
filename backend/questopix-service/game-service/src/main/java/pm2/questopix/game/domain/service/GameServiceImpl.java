@@ -2,16 +2,17 @@ package pm2.questopix.game.domain.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import pm2.questopix.game.data.entity.GameDataEntity;
 import pm2.questopix.game.data.repository.GameRepository;
-import pm2.questopix.game.domain.dto.GameDomainResponse;
-import pm2.questopix.game.domain.dto.GameDomainRequest;
+import pm2.questopix.game.domain.dto.AllGamesDomainResponse;
 import pm2.questopix.game.domain.dto.GameDataRequest;
 import pm2.questopix.game.domain.dto.GameDataResponse;
+import pm2.questopix.game.domain.dto.GameDomainRequest;
+import pm2.questopix.game.domain.dto.GameDomainResponse;
 import pm2.questopix.game.domain.dto.GameIdDomainRequest;
-import pm2.questopix.game.domain.dto.AllGamesDomainResponse;
 import pm2.questopix.game.domain.dto.entity.AllGamesDataResponse;
 import pm2.questopix.game.domain.dto.entity.GameDomainEntity;
 import pm2.questopix.game.domain.mapper.GameDomainMapper;
@@ -23,14 +24,15 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Objects;
-import java.util.UUID;
-import java.util.List;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
@@ -41,6 +43,7 @@ public class GameServiceImpl implements GameService {
 
     @Override
     public GameDomainResponse createGame(GameDomainRequest gameDomainRequest) {
+        log.info("Create game process started");
         UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(gameDomainRequest.getAuthorization());
         GameDomainEntity gameDomainEntity = gameDomainRequest.getGame();
 
@@ -59,11 +62,13 @@ public class GameServiceImpl implements GameService {
         updateImagesRequest.setGame(gameDataResponse.getGame());
         GameDataResponse updatedGameDataResponse = gameRepository.updateGame(updateImagesRequest);
         setEncodedImage(updatedGameDataResponse.getGame());
+        log.info("Game created");
         return gameDomainMapper.toGameDomainResponse(updatedGameDataResponse);
     }
 
     @Override
     public GameDomainResponse getGame(GameIdDomainRequest request) {
+        log.info("Get game process started");
         GameDataResponse gameDataResponse = gameRepository.getGame(request.getGameId());
         GameDataEntity fetchedGame = gameDataResponse.getGame();
 
@@ -85,11 +90,13 @@ public class GameServiceImpl implements GameService {
         }
 
         setEncodedImage(fetchedGame);
+        log.info("Returning game");
         return gameDomainMapper.toGameDomainResponse(gameDataResponse);
     }
 
     @Override
     public AllGamesDomainResponse getAllGames(String authorization) {
+        log.info("Get all games process started");
         AllGamesDataResponse allGamesDataResponse;
         if (authorization == null) {
             allGamesDataResponse = gameRepository.getAllPublicGames();
@@ -100,11 +107,13 @@ public class GameServiceImpl implements GameService {
 
         allGamesDataResponse.getGames()
                 .forEach(this::setEncodedImage);
+        log.info("Returning all games");
         return gameDomainMapper.toAllGamesDomainResponse(allGamesDataResponse);
     }
 
     @Override
     public GameDomainResponse updateGame(GameDomainRequest request, String gameId) {
+        log.info("Update game process started");
         UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(request.getAuthorization());
         GameDataResponse existingGameResponse = gameRepository.getGame(UUID.fromString(gameId));
 
@@ -129,11 +138,13 @@ public class GameServiceImpl implements GameService {
 
         GameDomainResponse gameDomainResponse = new GameDomainResponse();
         gameDomainResponse.setGame(gameDomainEntity);
+        log.info("Game updated");
         return gameDomainResponse;
     }
 
     @Override
     public GameDomainResponse changeGameState(GameIdDomainRequest request, Boolean isPublished, Boolean isPublic) {
+        log.info("Changing state of game process started");
         GameDataResponse existingGameResponse = gameRepository.getGame(request.getGameId());
         UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(request.getAuthorization());
         GameDataEntity fetchedGame = existingGameResponse.getGame();
@@ -149,6 +160,7 @@ public class GameServiceImpl implements GameService {
         fetchedGame.setIsPublic(isPublic);
         fetchedGame.setIsPublished(isPublished);
         setEncodedImage(fetchedGame);
+        log.info("Changing status finished");
         return gameDomainMapper.toGameDomainResponse(existingGameResponse);
     }
 
