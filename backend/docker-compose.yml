@@ -1,6 +1,8 @@
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:24.0.1
+    build:
+      context: .
+      dockerfile: Dockerfile-keycloak
     container_name: keycloak
     ports:
       - "8080:8080"
@@ -8,12 +10,6 @@ services:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin
       KEYCLOAK_EVENT_LISTENERS: registration-provider
-
-    # imports a testing realm on startup, it has all necessary things for testing preconfigured
-    volumes:
-      - ./keycloak/test-realm.json:/opt/keycloak/data/import/test-realm.json
-      - ./keycloak/target/keycloak-1.0.0.jar:/opt/keycloak/providers/registration-provider.jar
-    command: start-dev --import-realm --health-enabled=true
     # healthcheck is mandatory for depends_on with condition: service_healthy
     healthcheck:
       test: [ "CMD-SHELL", "{ printf 'HEAD /health/ready HTTP/1.0\r\n\r\n' >&0; grep -q 'HTTP/1.0 200'; } 0<>/dev/tcp/localhost/8080" ]
