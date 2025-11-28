@@ -40,6 +40,7 @@ public class GameServiceImpl implements GameService {
     private final JWTDecoder jwtDecoder;
     private static final String UPLOAD_DIR = "backend/questopix-service/game-service/src/main/java/pm2/questopix/game/uploads/img/";
     private static final String FILE_EXTENSION = ".png";
+    private static final String DEFAULT_IMAGE_PATH = UPLOAD_DIR + "default_image" + FILE_EXTENSION;
 
     @Override
     public GameDomainResponse createGame(GameDomainRequest gameDomainRequest) {
@@ -56,12 +57,14 @@ public class GameServiceImpl implements GameService {
 
         GameDataRequest createGameDataRequest = gameDomainMapper.toGameDataRequest(gameDomainRequest);
         GameDataResponse gameDataResponse = gameRepository.createGame(createGameDataRequest);
+        GameDataEntity savedGame = gameDataResponse.getGame();
 
-        updateImages(gameDataResponse.getGame(), gameEncodedImage, stageEncodedImages);
-        GameDataRequest updateImagesRequest = new GameDataRequest();
-        updateImagesRequest.setGame(gameDataResponse.getGame());
+        updateImages(savedGame, gameEncodedImage, stageEncodedImages);
+        GameDataRequest updateImagesRequest = GameDataRequest.builder()
+                .game(savedGame)
+                .build();
         GameDataResponse updatedGameDataResponse = gameRepository.updateGame(updateImagesRequest);
-        setEncodedImage(updatedGameDataResponse.getGame());
+        setGameEncodedImage(updatedGameDataResponse.getGame());
         log.info("Game created");
         return gameDomainMapper.toGameDomainResponse(updatedGameDataResponse);
     }
@@ -89,7 +92,7 @@ public class GameServiceImpl implements GameService {
             throw new AccessDeniedException("You do not have permission to access this game.");
         }
 
-        setEncodedImage(fetchedGame);
+        setGameEncodedImage(fetchedGame);
         log.info("Returning game");
         return gameDomainMapper.toGameDomainResponse(gameDataResponse);
     }
@@ -106,7 +109,7 @@ public class GameServiceImpl implements GameService {
         }
 
         allGamesDataResponse.getGames()
-                .forEach(this::setEncodedImage);
+                .forEach(this::setGameEncodedImage);
         log.info("Returning all games");
         return gameDomainMapper.toAllGamesDomainResponse(allGamesDataResponse);
     }
@@ -159,19 +162,36 @@ public class GameServiceImpl implements GameService {
         gameRepository.changeGameState(request.getGameId(), isPublic, isPublished);
         fetchedGame.setIsPublic(isPublic);
         fetchedGame.setIsPublished(isPublished);
-        setEncodedImage(fetchedGame);
+        setGameEncodedImage(fetchedGame);
         log.info("Changing status finished");
         return gameDomainMapper.toGameDomainResponse(existingGameResponse);
     }
 
     private void updateImages(GameDataEntity game, String gameEncodedImage, List<String> stageEncodedImages) {
-        String gameImagePath = saveImage(gameEncodedImage, game.getGameId().toString());
-        game.setCoverImage(gameImagePath);
+        setGameImagePath(game, gameEncodedImage);
+        setStageImagesPaths(game, stageEncodedImages);
+    }
 
+    private void setStageImagesPaths(GameDataEntity game, List<String> stageEncodedImages) {
         for(int i = 0; i < game.getStages().size(); i++) {
+            if (stageEncodedImages.get(i) == null) {
+                game.getStages().get(i).setImage(DEFAULT_IMAGE_PATH);
+                continue;
+            }
             String stageImagePath = saveImage(stageEncodedImages.get(i), game.getGameId() + "stage" + game.getStages().get(i).getStageId());
             game.getStages().get(i).setImage(stageImagePath);
         }
+    }
+
+    private void setGameImagePath(GameDataEntity game, String gameEncodedImage) {
+        String gameImagePath;
+        if (gameEncodedImage == null) {
+            gameImagePath = DEFAULT_IMAGE_PATH;
+        } else {
+            gameImagePath = saveImage(gameEncodedImage, game.getGameId().toString());
+        }
+
+        game.setCoverImage(gameImagePath);
     }
 
     private List<String> getStageEncodedImages(GameDomainEntity game) {
@@ -182,7 +202,7 @@ public class GameServiceImpl implements GameService {
         return stageEncodedImages;
     }
 
-    private void setEncodedImage(GameDataEntity gameDataEntity) {
+    private void setGameEncodedImage(GameDataEntity gameDataEntity) {
         String encodedImage = encodeImage(gameDataEntity.getCoverImage());
         gameDataEntity.setCoverImage(encodedImage);
         gameDataEntity.getStages().forEach(stage -> stage.setImage(encodeImage(stage.getImage())));
