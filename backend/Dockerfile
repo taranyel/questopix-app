@@ -10,6 +10,7 @@ COPY questopix-application/pom.xml ./questopix-application/
 COPY questopix-service/pom.xml ./questopix-service/
 COPY questopix-service/api-model/pom.xml ./questopix-service/api-model/
 COPY questopix-service/game-service/pom.xml ./questopix-service/game-service/
+COPY questopix-service/shared/pom.xml ./questopix-service/shared/
 COPY questopix-service/user-service/pom.xml ./questopix-service/user-service/
 
 RUN mvn dependency:go-offline
