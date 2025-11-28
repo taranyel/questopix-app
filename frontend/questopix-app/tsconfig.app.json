@@ -18,7 +18,10 @@
 
     /* Path mapping */
     "baseUrl": ".",
-    "paths": { "src/*": ["src/*"] },
+    "paths": { 
+      "src/*": ["src/*"],
+      "@/*": ["src/*"] 
+    },
 
     /* Linting */
     "strict": true,

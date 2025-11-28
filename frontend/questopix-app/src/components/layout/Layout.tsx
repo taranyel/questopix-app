@@ -1,14 +1,18 @@
 import { Suspense } from "react";
 import { Outlet } from "@tanstack/react-router";
+import { Header } from "./Header";
+import { Footer } from "./Footer";
 
 const Layout = () => {
     return (
         <div className="w-full h-full min-h-screen flex flex-col">
-            <main className="w-full max-w-6xl mx-auto h-full px-4 py-8">
+            <Header />
+            <main className="flex-1 w-full flex flex-col">
                 <Suspense fallback={<div>Loading...</div>}>
                     <Outlet />
                 </Suspense>
             </main>
+            <Footer />
         </div>
     );
 };
