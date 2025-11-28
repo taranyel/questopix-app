@@ -28,7 +28,10 @@ public class GameDataEntity {
     private String name;
 
     private String description;
+
+    @Column(nullable = false)
     private String coverImage;
+
     private String startText;
     private String endText;
     private String expectedDuration;
