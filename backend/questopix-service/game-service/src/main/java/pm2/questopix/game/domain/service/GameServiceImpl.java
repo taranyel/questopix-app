@@ -13,8 +13,10 @@ import pm2.questopix.game.domain.dto.GameDataResponse;
 import pm2.questopix.game.domain.dto.GameDomainRequest;
 import pm2.questopix.game.domain.dto.GameDomainResponse;
 import pm2.questopix.game.domain.dto.GameIdDomainRequest;
+import pm2.questopix.game.domain.dto.entity.ActionDomainEntity;
 import pm2.questopix.game.domain.dto.entity.AllGamesDataResponse;
 import pm2.questopix.game.domain.dto.entity.GameDomainEntity;
+import pm2.questopix.game.domain.dto.entity.StageDomainEntity;
 import pm2.questopix.game.domain.mapper.GameDomainMapper;
 import pm2.questopix.shared.JWTDecoder;
 import pm2.questopix.shared.UserInfo;
@@ -46,14 +48,16 @@ public class GameServiceImpl implements GameService {
     public GameDomainResponse createGame(GameDomainRequest gameDomainRequest) {
         log.info("Create game process started");
         UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(gameDomainRequest.getAuthorization());
-        GameDomainEntity gameDomainEntity = gameDomainRequest.getGame();
+        GameDomainEntity gameToSave = gameDomainRequest.getGame();
+        checkStageOrders(gameToSave.getStages());
+        checkActionOrders(gameToSave.getStages());
 
-        String gameEncodedImage = gameDomainEntity.getCoverImage();
-        List<String> stageEncodedImages = getStageEncodedImages(gameDomainEntity);
+        String gameEncodedImage = gameToSave.getCoverImage();
+        List<String> stageEncodedImages = getStageEncodedImages(gameToSave);
 
-        gameDomainEntity.setCoverImage(null);
-        gameDomainEntity.getStages().forEach(stage -> stage.setImage(null));
-        gameDomainEntity.setCreatorUsername(userInfo.getUsername());
+        gameToSave.setCoverImage(null);
+        gameToSave.getStages().forEach(stage -> stage.setImage(null));
+        gameToSave.setCreatorUsername(userInfo.getUsername());
 
         GameDataRequest createGameDataRequest = gameDomainMapper.toGameDataRequest(gameDomainRequest);
         GameDataResponse gameDataResponse = gameRepository.createGame(createGameDataRequest);
@@ -124,23 +128,25 @@ public class GameServiceImpl implements GameService {
             throw new EntityNotFoundException("Game with id " + gameId + " was not found.");
         }
 
-        GameDomainEntity gameDomainEntity = request.getGame();
-        if (!Objects.equals(gameId, gameDomainEntity.getGameId().toString())
+        GameDomainEntity gameToUpdate = request.getGame();
+        if (!Objects.equals(gameId, gameToUpdate.getGameId().toString())
                 || !Objects.equals(existingGameResponse.getGame().getCreatorUsername(), userInfo.getUsername())) {
             throw new AccessDeniedException("You do not have permission to update this game.");
         }
+        checkStageOrders(gameToUpdate.getStages());
+        checkActionOrders(gameToUpdate.getStages());
 
-        String gameEncodedImage = gameDomainEntity.getCoverImage();
-        List<String> stageEncodedImages = getStageEncodedImages(gameDomainEntity);
+        String gameEncodedImage = gameToUpdate.getCoverImage();
+        List<String> stageEncodedImages = getStageEncodedImages(gameToUpdate);
 
-        gameDomainEntity.setCreatorUsername(userInfo.getUsername());
+        gameToUpdate.setCreatorUsername(userInfo.getUsername());
 
         GameDataRequest gameDataRequest = gameDomainMapper.toGameDataRequest(request);
         updateImages(gameDataRequest.getGame(), gameEncodedImage, stageEncodedImages);
         gameRepository.updateGame(gameDataRequest);
 
         GameDomainResponse gameDomainResponse = new GameDomainResponse();
-        gameDomainResponse.setGame(gameDomainEntity);
+        gameDomainResponse.setGame(gameToUpdate);
         log.info("Game updated");
         return gameDomainResponse;
     }
@@ -165,6 +171,30 @@ public class GameServiceImpl implements GameService {
         setGameEncodedImage(fetchedGame);
         log.info("Changing status finished");
         return gameDomainMapper.toGameDomainResponse(existingGameResponse);
+    }
+
+    private void checkStageOrders(List<StageDomainEntity> stages) {
+        long distinctCount = stages.stream()
+                .map(StageDomainEntity::getOrder)
+                .distinct()
+                .count();
+        if (distinctCount != stages.size()) {
+            throw new IllegalArgumentException("Stage orders must be unique.");
+        }
+    }
+
+    private void checkActionOrders(List<StageDomainEntity> stages) {
+        boolean hasDuplicates = stages.stream()
+                .anyMatch(stage -> {
+                    long distinctCount = stage.getActions().stream()
+                            .map(ActionDomainEntity::getOrder)
+                            .distinct()
+                            .count();
+                    return distinctCount != stage.getActions().size();
+                });
+        if (hasDuplicates) {
+            throw new IllegalArgumentException("Action orders within a stage must be unique.");
+        }
     }
 
     private void updateImages(GameDataEntity game, String gameEncodedImage, List<String> stageEncodedImages) {
