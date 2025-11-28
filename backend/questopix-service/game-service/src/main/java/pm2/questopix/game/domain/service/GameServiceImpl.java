@@ -18,16 +18,11 @@ import pm2.questopix.game.domain.dto.entity.AllGamesDataResponse;
 import pm2.questopix.game.domain.dto.entity.GameDomainEntity;
 import pm2.questopix.game.domain.dto.entity.StageDomainEntity;
 import pm2.questopix.game.domain.mapper.GameDomainMapper;
+import pm2.questopix.shared.ImageLoader;
 import pm2.questopix.shared.JWTDecoder;
 import pm2.questopix.shared.UserInfo;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -40,7 +35,8 @@ public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
     private final GameDomainMapper gameDomainMapper;
     private final JWTDecoder jwtDecoder;
-    private static final String UPLOAD_DIR = "backend/questopix-service/game-service/src/main/java/pm2/questopix/game/uploads/img/";
+    private final ImageLoader imageLoader;
+    private static final String UPLOAD_DIR = "backend/questopix-service/game-service/src/main/resources/uploads/img/";
     private static final String FILE_EXTENSION = ".png";
     private static final String DEFAULT_IMAGE_PATH = UPLOAD_DIR + "default_image" + FILE_EXTENSION;
 
@@ -203,77 +199,44 @@ public class GameServiceImpl implements GameService {
     }
 
     private void setStageImagesPaths(GameDataEntity game, List<String> stageEncodedImages) {
-        for(int i = 0; i < game.getStages().size(); i++) {
+        for (int i = 0; i < game.getStages().size(); i++) {
             if (stageEncodedImages.get(i) == null) {
                 game.getStages().get(i).setImage(DEFAULT_IMAGE_PATH);
                 continue;
             }
-            String stageImagePath = saveImage(stageEncodedImages.get(i), game.getGameId() + "stage" + game.getStages().get(i).getStageId());
-            game.getStages().get(i).setImage(stageImagePath);
+            String filename = UPLOAD_DIR + game.getGameId() + "-stage-" + game.getStages().get(i).getStageId() + FILE_EXTENSION;
+            imageLoader.saveImage(stageEncodedImages.get(i), filename);
+            game.getStages().get(i).setImage(filename);
         }
     }
 
     private void setGameImagePath(GameDataEntity game, String gameEncodedImage) {
-        String gameImagePath;
+        String filename;
         if (gameEncodedImage == null) {
-            gameImagePath = DEFAULT_IMAGE_PATH;
+            filename = DEFAULT_IMAGE_PATH;
         } else {
-            gameImagePath = saveImage(gameEncodedImage, game.getGameId().toString());
+            filename = UPLOAD_DIR + game.getGameId().toString() + FILE_EXTENSION;
+            imageLoader.saveImage(gameEncodedImage, filename);
         }
 
-        game.setCoverImage(gameImagePath);
+        game.setCoverImage(filename);
     }
 
     private List<String> getStageEncodedImages(GameDomainEntity game) {
         List<String> stageEncodedImages = new ArrayList<>();
-        for(int i = 0; i < game.getStages().size(); i++) {
+        for (int i = 0; i < game.getStages().size(); i++) {
             stageEncodedImages.add(game.getStages().get(i).getImage());
         }
         return stageEncodedImages;
     }
 
     private void setGameEncodedImage(GameDataEntity gameDataEntity) {
-        String encodedImage = encodeImage(gameDataEntity.getCoverImage());
+        String encodedImage = imageLoader.encodeImage(gameDataEntity.getCoverImage());
         gameDataEntity.setCoverImage(encodedImage);
-        gameDataEntity.getStages().forEach(stage -> stage.setImage(encodeImage(stage.getImage())));
-    }
-
-    private String saveImage(String encodedImage, String imageName) {
-        byte[] decodedImage = decodeImage(encodedImage);
-        String imagePath = UPLOAD_DIR + imageName + FILE_EXTENSION;
-
-        try {
-            Path uploadDir = Paths.get(imagePath);
-            Files.write(uploadDir, decodedImage);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        return imagePath;
-    }
-
-    private byte[] decodeImage(String encodedImage) {
-        String base64Data = encodedImage.substring(encodedImage.indexOf(",") + 1);
-        try {
-            return Base64.getDecoder().decode(base64Data);
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    private byte[] getImageFromFile(String imagePath) {
-        try {
-            return Files.readAllBytes(Path.of(imagePath));
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
-
-    private String encodeImage(String imagePath) {
-        byte[] fileContent = getImageFromFile(imagePath);
-        try {
-            return Base64.getEncoder().encodeToString(fileContent);
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException(e);
-        }
+        gameDataEntity.getStages().forEach(
+                stage -> stage.setImage(
+                        imageLoader.encodeImage(stage.getImage())
+                )
+        );
     }
 }

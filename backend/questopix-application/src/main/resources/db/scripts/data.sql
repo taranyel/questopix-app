@@ -4,7 +4,7 @@ VALUES ('user', 'testuser', 'testuser', 'user@gmail.com');
 INSERT INTO game (game_id, cover_image, name, description, creator_username, is_public, is_published,
                   expected_duration, mental_difficulty, physical_difficulty, end_text, start_text)
 VALUES ('5d0a64a4-46a5-460e-ae93-1b4d93e6fbd0',
-        'backend/questopix-service/game-service/src/main/java/pm2/questopix/game/uploads/img/default_image.png',
+        'backend/questopix-service/game-service/src/main/resources/uploads/img/default_image.png',
         'Test game 1', 'Test game 1', 'user', true, true,
         '30 minutes', 3, 2,
         'Congratulations! You have completed the game.',
@@ -22,13 +22,13 @@ VALUES (40.7128, -74.0060, 1),
 
 INSERT INTO stage (name, description, image, stage_type, stage_order, game_id)
 VALUES ('Test stage 1', 'Test stage 1',
-        'backend/questopix-service/game-service/src/main/java/pm2/questopix/game/uploads/img/default_image.png',
+        'backend/questopix-service/game-service/src/main/resources/uploads/img/default_image.png',
         'MISSION', 1, '5d0a64a4-46a5-460e-ae93-1b4d93e6fbd0'),
        ('Test stage 2', 'Test stage 2',
-        'backend/questopix-service/game-service/src/main/java/pm2/questopix/game/uploads/img/default_image.png',
+        'backend/questopix-service/game-service/src/main/resources/uploads/img/default_image.png',
         'FIND_PLACE', 2, '5d0a64a4-46a5-460e-ae93-1b4d93e6fbd0'),
        ('Test stage 3', 'Test stage 3',
-        'backend/questopix-service/game-service/src/main/java/pm2/questopix/game/uploads/img/default_image.png',
+        'backend/questopix-service/game-service/src/main/resources/uploads/img/default_image.png',
         'QUIZ', 3, '5d0a64a4-46a5-460e-ae93-1b4d93e6fbd0');
 
 

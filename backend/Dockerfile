@@ -27,7 +27,7 @@ WORKDIR /app
 # Copy the executable JAR from the 'builder' stage
 # It's located in the 'questopix-application/target' directory
 COPY --from=builder /app/questopix-application/target/questopix-application-1.0-SNAPSHOT.jar app.jar
-
+COPY --from=builder /app/questopix-service/game-service/src/main/resources/uploads/img/default_image.png /app/backend/questopix-service/game-service/src/main/resources/uploads/img/default_image.png
 # Expose the port your application runs on
 EXPOSE 8081
 
