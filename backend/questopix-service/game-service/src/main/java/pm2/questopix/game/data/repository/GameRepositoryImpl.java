@@ -56,6 +56,11 @@ public class GameRepositoryImpl implements GameRepository {
         gameJpaRepository.updateIsPublishedAndIsPublic(gameId, isPublic, isPublished);
     }
 
+    @Override
+    public void deleteGame(UUID gameId) {
+        gameJpaRepository.deleteById(gameId);
+    }
+
     private AllGamesDataResponse createAllGamesDataResponse(List<GameDataEntity> gameDataEntityList) {
         AllGamesDataResponse allGamesDataResponse = new AllGamesDataResponse();
         allGamesDataResponse.setGames(gameDataEntityList);
