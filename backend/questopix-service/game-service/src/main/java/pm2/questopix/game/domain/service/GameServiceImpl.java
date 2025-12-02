@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import pm2.questopix.game.data.entity.GameDataEntity;
+import pm2.questopix.game.data.entity.StageDataEntity;
 import pm2.questopix.game.data.repository.GameRepository;
 import pm2.questopix.game.domain.dto.AllGamesDomainResponse;
 import pm2.questopix.game.domain.dto.GameDataRequest;
@@ -193,6 +194,34 @@ public class GameServiceImpl implements GameService {
         }
     }
 
+    @Override
+    public void deleteGame(GameIdDomainRequest request) {
+        log.info("Deleting game with id: {}", request.getGameId());
+
+        GameDataResponse gameDataResponse = gameRepository.getGame(request.getGameId());
+        GameDataEntity fetchedGame = gameDataResponse.getGame();
+        UserInfo userInfo = jwtDecoder.extractUserInfoFromJWT(request.getAuthorization());
+
+        if (fetchedGame == null) {
+            throw new EntityNotFoundException("Game with id " + request.getGameId() + " was not found.");
+        }
+        if (!Objects.equals(fetchedGame.getCreatorUsername(), userInfo.getUsername())) {
+            throw new AccessDeniedException("You do not have permission to change state of this game.");
+        }
+
+        if (!Objects.equals(fetchedGame.getCoverImage(), DEFAULT_IMAGE_PATH)) {
+            imageLoader.deleteImage(fetchedGame.getCoverImage());
+        }
+        for (StageDataEntity stage : fetchedGame.getStages()) {
+            if (!stage.getImage().equals(DEFAULT_IMAGE_PATH)) {
+                imageLoader.deleteImage(stage.getImage());
+            }
+        }
+        gameRepository.deleteGame(request.getGameId());
+
+        log.info("Game with id: {} was deleted.", request.getGameId());
+    }
+
     private void updateImages(GameDataEntity game, String gameEncodedImage, List<String> stageEncodedImages) {
         setGameImagePath(game, gameEncodedImage);
         setStageImagesPaths(game, stageEncodedImages);
@@ -224,7 +253,7 @@ public class GameServiceImpl implements GameService {
 
     private List<String> getStageEncodedImages(GameDomainEntity game) {
         List<String> stageEncodedImages = new ArrayList<>();
-        for (int i = 0; i < game.getStages().size(); i++) {
+        for(int i = 0; i < game.getStages().size(); i++) {
             stageEncodedImages.add(game.getStages().get(i).getImage());
         }
         return stageEncodedImages;

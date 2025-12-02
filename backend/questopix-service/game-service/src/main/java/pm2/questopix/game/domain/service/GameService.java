@@ -16,4 +16,6 @@ public interface GameService {
     GameDomainResponse updateGame(GameDomainRequest request, String gameId);
 
     GameDomainResponse changeGameState(GameIdDomainRequest request, Boolean isPublished, Boolean isPublic);
+
+    void deleteGame(GameIdDomainRequest request);
 }

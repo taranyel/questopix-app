@@ -20,4 +20,6 @@ public interface GameRepository {
     GameDataResponse updateGame(GameDataRequest gameDataRequest);
 
     void changeGameState(UUID gameId, Boolean isPublic, Boolean isPublished);
+
+    void deleteGame(UUID gameId);
 }

@@ -62,4 +62,11 @@ public class GameController implements GamesApi {
         GameResponse gameResponse = gameApiMapper.toGameResponse(gameDomainResponse);
         return new ResponseEntity<>(gameResponse, HttpStatus.OK);
     }
+
+    @Override
+    public ResponseEntity<Void> deleteGame(String authorization, String gameId) {
+        GameIdDomainRequest gameIdDomainRequest = gameApiMapper.toGetGameDomainRequest(UUID.fromString(gameId), authorization);
+        gameService.deleteGame(gameIdDomainRequest);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
 }
