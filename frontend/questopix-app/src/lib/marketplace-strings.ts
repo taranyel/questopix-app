@@ -1,0 +1,40 @@
+export const MARKETPLACE_STRINGS = {
+    page: {
+        title: "Marketplace",
+        subtitle: "Objevte a hrajte úžasné GPS hry vytvořené komunitou.",
+        searchPlaceholder: "Hledejte hry podle názvu",
+        searchAriaLabel: "Hledejte hry podle názvu",
+        refreshLoadingLabel: "Obnovuji...",
+        refreshLabel: "Obnovit",
+        loadingLabel: "Načítání her...",
+        emptyLabel: "Žádné hry zatím nejsou k dispozici. Zkuste to prosím později.",
+        noMatchesLabel: "Vašemu hledání neodpovídají žádné hry.",
+        difficultyUnknown: "Neuvedeno",
+        difficultyValue: (difficulty: number) => `${difficulty}/10`,
+    },
+    detail: {
+        missingDescription: "Tato hra zatím nemá popis.",
+        coverAltFallback: "Obrázek hry",
+        backToMarketplaceAria: "Zpět na marketplace",
+        createdByPrefix: "od",
+        communityQuest: "Komunitní quest",
+        stageLabel: (count: number) => `${count} etap`,
+        downloadLabel: "Stáhnout",
+    },
+    errors: {
+        loadFailed: (errorMessage?: string) =>
+            `Nepodařilo se načíst detail hry${errorMessage ? `: ${errorMessage}` : "."}`,
+        retryLabel: "Zkusit znovu",
+        notFoundMessage: "Tuto hru se nepodařilo najít. Možná byla odstraněna.",
+        backToMarketplaceLabel: "Zpět na tržiště",
+    },
+    formatting: {
+        durationUnknown: "Délka: neuvedena",
+        durationMinutes: (minutes: number) => `Délka: ${minutes} min`,
+        durationText: (duration: string) => `Délka: ${duration}`,
+        mentalUnknown: "Mentální náročnost: neuvedena",
+        mentalValue: (difficulty: number) => `Mentální náročnost: ${difficulty}/10`,
+        physicalUnknown: "Fyzická náročnost: neuvedena",
+        physicalValue: (difficulty: number) => `Fyzická náročnost: ${difficulty}/10`,
+    },
+} as const;

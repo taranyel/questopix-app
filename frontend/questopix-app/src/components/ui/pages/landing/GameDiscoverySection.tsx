@@ -15,7 +15,13 @@ export const GameDiscoverySection = () => {
         {/* Game Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-8 md:mb-12">
           {mockGames.map((game, index) => (
-            <GameCard key={index} category={game.category} title={game.title} plays={game.plays} rating={game.rating} gradient={game.gradient} />
+            <GameCard
+              key={index}
+              title={game.title}
+              subtitle={game.subtitle}
+              durationMinutes={game.durationMinutes}
+              gradient={game.gradient}
+            />
           ))}
         </div>
 
