@@ -12,4 +12,13 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src")
     },
   },
+  server: {
+    proxy: {
+      '/questopix/api': {
+        target: 'http://localhost:8081',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
 })
