@@ -21,7 +21,7 @@ export const StepCard: React.FC<StepCardProps> = ({ icon: Icon, step, title, des
 
       <h3 className="text-text-primary text-xl md:text-2xl font-bold mb-3 md:mb-4">{title}</h3>
 
-      <p className="text-text-secondary text-sm md:text-base mb-4 md:mb-6 leading-relaxed">{description}</p>
+      <p className="text-text-secondary text-sm md:text-base mb-4 md:mb-6 leading-relaxed [word-break:keep-all]">{description}</p>
 
       <div className="flex flex-wrap gap-2">
         {tags.map((t, i) => (
