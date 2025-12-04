@@ -1,4 +1,5 @@
 import { GraduationCap, Plane, Users, type LucideIcon } from 'lucide-react'
+import { STRINGS } from 'src/lib/strings'
 
 export type MockAudience = {
   icon: LucideIcon;
@@ -10,27 +11,20 @@ export type MockAudience = {
 export const mockAudiences: MockAudience[] = [
   {
     icon: GraduationCap,
-    title: 'Učitele a školy',
-    description:
-      'Vytvářejte venkovní vzdělávací hry, které propojí teorii s praxí. Gamifikujte výuku a motivujte žáky k pohybu.',
-    items: [
-      'Zeměpis a historie na místě samém',
-      'Přírodovědné vycházky',
-      'Týmové projekty',
-    ],
+    title: STRINGS.forWhom.audiences[0].title,
+    description: STRINGS.forWhom.audiences[0].description,
+    items: [...STRINGS.forWhom.audiences[0].items],
   },
   {
     icon: Plane,
-    title: 'Cestovní kanceláře',
-    description:
-      'Nabídněte turistům interaktivní prohlídky měst. Vytvořte unikátní zážitek, který si budou pamatovat.',
-    items: ['Městské turistické okruhy', 'Historické stopy', 'Přírodní parky'],
+    title: STRINGS.forWhom.audiences[1].title,
+    description: STRINGS.forWhom.audiences[1].description,
+    items: [...STRINGS.forWhom.audiences[1].items],
   },
   {
     icon: Users,
-    title: 'Event organizátoři',
-    description:
-      'Gamifikujte firemní akce, team buildingové aktivity nebo rodinné oslavy. Zábava zaručena!',
-    items: ['Firemní team building', 'Oslavy a párty', 'Sportovní soutěže'],
+    title: STRINGS.forWhom.audiences[2].title,
+    description: STRINGS.forWhom.audiences[2].description,
+    items: [...STRINGS.forWhom.audiences[2].items],
   },
 ]

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Card } from "../../Card";
-import { GameCardImage } from "./GameCardImage";
-import { GameCardContent } from "./GameCardContent";
+import { Card } from '../../Card'
+import { GameCardImage } from './GameCardImage'
+import { GameCardContent } from './GameCardContent'
 
 export interface GameCardProps {
   title: string;

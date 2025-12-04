@@ -3,14 +3,15 @@ import { SectionHeader } from "../../SectionHeader";
 import { FeatureItem } from "./editor/FeatureItem";
 import { MapPreview } from "./editor/MapPreview";
 import { mockFeatures } from "src/lib/mockData/features.ts";
+import { STRINGS } from 'src/lib/strings';
 
 export const EditorSection = () => {
   return (
     <section className="bg-background-primary py-12 md:py-16 lg:py-20">
       <Container>
         <SectionHeader
-          title="Intuitivní editor & mobilní appka"
-          subtitle="Navrhuj hry na počítači, hraj je v mobilu. Všechno spolu dokonale funguje."
+          title={STRINGS.editor.title}
+          subtitle={STRINGS.editor.subtitle}
         />
 
         {/* Content */}
@@ -28,7 +29,7 @@ export const EditorSection = () => {
           </div>
 
           {/* Map Preview */}
-          <div className="flex-1 w-full">
+          <div className="w-full lg:w-[42%] flex-shrink-0">
             <MapPreview />
           </div>
         </div>
