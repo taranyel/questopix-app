@@ -1,14 +1,12 @@
 {
   "realm": "questopix",
+  "loginTheme": "questopix",
   "enabled": true,
   "registrationAllowed": true,
   "loginWithEmailAllowed": true,
   "resetPasswordAllowed": true,
-  "rememberMe": true,
-  "eventsListeners": [
-    "jboss-logging",
-    "registration-provider"
-  ],
+  "rememberMe": false,
+  "eventsListeners": ["jboss-logging", "registration-provider"],
   "clients": [
     {
       "clientId": "questopix-frontend",
@@ -36,7 +34,7 @@
       "lastName": "testuser",
       "enabled": true,
       "emailVerified": true,
-      "credentials": [{"type": "password", "value": "test"}]
+      "credentials": [{ "type": "password", "value": "test" }]
     }
   ]
 }
