@@ -16,6 +16,8 @@ const LogoutPage = () => {
             navigate({ to: PathConsts.ROOT });
         }
     }, [context.auth, navigate]);
+
+    return null;
 };
 
 export default LogoutPage;
