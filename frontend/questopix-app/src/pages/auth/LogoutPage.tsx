@@ -8,12 +8,7 @@ const LogoutPage = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!context.auth) {
-            console.log("Auth context not found (or not initialized)");
-            return;
-        }
-
-        if (context.auth.isAuthenticated) {
+        if (context.auth?.isAuthenticated) {
             console.log("User is authenticated");
             context.auth.logout();
         } else {

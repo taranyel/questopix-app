@@ -9,17 +9,12 @@ const LoginPage = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!context.auth) {
-            console.log("Auth context not found (or not initialized)");
-            return;
-        }
-
-        if (context.auth.isAuthenticated) {
+        if (context.auth?.isAuthenticated) {
             console.log("User is authenticated");
             navigate({ to: PathConsts.ROOT });
         } else {
             console.log("User is not authenticated", context.auth);
-            context.auth.login();
+            context.auth?.login();
         }
     }, [context.auth, navigate]);
 };

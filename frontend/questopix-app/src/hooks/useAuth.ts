@@ -55,8 +55,8 @@ export const useAuth = () => {
 
     // return undefined if not initialized
     if (!isInitialized) return undefined;
-
-    return {
+    // else return auth object
+    else return {
         isAuthenticated,
         user,
         login: () => keycloak.login(),
