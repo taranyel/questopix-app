@@ -4,16 +4,20 @@ import { RouterProvider } from "@tanstack/react-router";
 import { router } from "src/routes/router";
 import { useQueryClient } from "@tanstack/react-query";
 
-// import { useAuth } from "./auth/AuthProvider";
 
-const useExampleAuth = () => {
-  const auth = { isAuthenticated: true }; // Testing authenticated state
-  return auth;
-};
+import { useAuth } from "src/hooks/useAuth";
 
 const App: React.FC = () => {
-  const authState = useExampleAuth();
   const queryClient = useQueryClient();
+  const auth = useAuth();
+
+  if (!auth.initialized) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      </div>
+    );
+  }
 
   return (
     <RouterProvider
@@ -22,7 +26,7 @@ const App: React.FC = () => {
       // This makes 'auth' and 'queryClient' available in all 'beforeLoad', 'loader', and 'component' hooks.
       // Auth will be useful for route protection
       context={{
-        auth: authState,
+        auth,
         queryClient: queryClient,
       }}
     />

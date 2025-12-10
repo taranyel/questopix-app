@@ -11,9 +11,21 @@ import LoginPage from "src/pages/auth/LoginPage"; // Non-lazy import
 import { Pages } from "src/routes/Pages"; // Import lazy pages
 import PathConsts from "src/routes/PathConstants"; // Import path strings
 
+
+
 // router context
 export interface MyRouterContext {
-  auth: { isAuthenticated: boolean } | undefined;
+  auth: {
+    initialized: boolean;
+    isAuthenticated: boolean;
+    user: {
+      username?: string;
+      name?: string;
+      email?: string;
+    };
+    login: () => void;
+    logout: () => void;
+  };
   queryClient: QueryClient;
 }
 
@@ -127,10 +139,11 @@ const routeTree = rootRoute.addChildren([
 export const router = createRouter({
   routeTree,
   context: {
-    auth: undefined,
+    auth: undefined!, // This will be set in App.tsx
     queryClient: undefined!,
   },
 });
+
 
 // typesafety for useRouterContext
 declare module "@tanstack/react-router" {
