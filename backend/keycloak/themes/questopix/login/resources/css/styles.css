@@ -1,0 +1,189 @@
+body {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    font-family: "Inter", sans-serif;
+}
+
+.login-pf body {
+    background: #1e293b;
+}
+
+#kc-header {
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+#kc-header-wrapper {
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+    background-image: none;
+}
+
+.card-pf {
+    background-color: #263346;
+    border: 1px solid #334155;
+    box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.3),
+        0 4px 6px -2px rgba(0, 0, 0, 0.1);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    margin-top: 0;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+input.form-control,
+input.pf-c-form-control,
+#kc-form input[type="text"],
+#kc-form input[type="password"] {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #f8fafc;
+    border-radius: 0.5rem;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    height: auto;
+    padding: 0.75rem 1rem;
+    box-shadow: none;
+}
+
+input.form-control:focus,
+input.pf-c-form-control:focus,
+#kc-form input:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.pf-c-input-group {
+    display: flex;
+    --pf-c-input-group--BackgroundColor: transparent;
+}
+
+.pf-c-input-group input.pf-c-form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    flex: 1;
+}
+
+.pf-c-input-group button.pf-c-button.pf-m-control {
+    background-color: #0f172a;
+    border: none;
+    color: #94a3b8;
+    padding: 0.75rem 1rem;
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    box-shadow: none;
+    outline: none;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.pf-c-input-group button.pf-c-button.pf-m-control::after {
+    display: none;
+    border: none;
+}
+
+.pf-c-input-group button.pf-c-button.pf-m-control:hover {
+    background-color: #1e293b;
+    color: #10b981;
+    border-left: 1px solid #334155;
+}
+
+.pf-c-input-group button.pf-c-button.pf-m-control:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+label,
+.control-label {
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+input[type="submit"],
+input[type="button"],
+button.btn-primary,
+.btn-primary,
+.pf-c-button.pf-m-primary,
+#kc-login {
+    background-color: #10b981;
+    background-image: none;
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover,
+button.btn-primary:hover,
+.btn-primary:hover,
+.pf-c-button.pf-m-primary:hover,
+#kc-login:hover {
+    background-color: #059669;
+}
+
+a,
+a:visited,
+.login-pf a {
+    color: #cbd5e1;
+}
+
+a:hover,
+.login-pf a:hover {
+    color: #10b981;
+}
+
+#kc-form-options a {
+    font-size: 0.875rem;
+}
+
+#kc-info-area,
+#kc-registration-container,
+.card-pf-footer {
+    border-top: none;
+    background-color: transparent;
+    margin-top: 1.5rem;
+    padding-top: 0;
+    text-align: center;
+}
+
+#kc-registration span {
+    color: #94a3b8;
+}
+
+#kc-content,
+#kc-page-title,
+.pf-c-page__main {
+    background-color: transparent;
+}
+
+.col-md-10 {
+    width: 100%;
+}
+
+.pf-c-button {
+    border: 1px solid #334155 !important; /* this is really needed */
+}
+
+header.login-pf-header > div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    padding-left: 0;
+}
