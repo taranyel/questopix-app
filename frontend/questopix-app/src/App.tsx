@@ -11,12 +11,10 @@ const App: React.FC = () => {
   const queryClient = useQueryClient();
   const auth = useAuth();
 
-  if (!auth.initialized) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-      </div>
-    );
+  // if auth is not initialized, return null
+  // I don't know if this is the best way to handle this, but it doesn't work without it
+  if (!auth) {
+    return null;
   }
 
   return (

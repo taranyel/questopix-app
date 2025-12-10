@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { getKeycloak } from "src/utils/keycloak";
+import { useState, useEffect } from "react";
+import { getKeycloak, initializeKeycloak } from "src/utils/keycloak";
 
 export const useAuth = () => {
     const [isInitialized, setIsInitialized] = useState(false);
@@ -11,12 +11,9 @@ export const useAuth = () => {
     }>({});
 
     const keycloak = getKeycloak();
-    const didInit = useRef(false);
 
     useEffect(() => {
-        if (didInit.current) return;
-        didInit.current = true;
-
+        // helper function to update state
         const updateState = (auth: boolean) => {
             setIsAuthenticated(auth);
             if (auth) {
@@ -30,11 +27,8 @@ export const useAuth = () => {
             }
         };
 
-        keycloak
-            .init({
-                // this will check if the user is already logged in
-                onLoad: "check-sso",
-            })
+        // initialize keycloak
+        initializeKeycloak()
             .then((authenticated) => {
                 // after init, we want to set the state
                 updateState(authenticated);
@@ -59,14 +53,13 @@ export const useAuth = () => {
         };
     }, [keycloak]);
 
-    const login = () => keycloak.login();
-    const logout = () => keycloak.logout({ redirectUri: window.location.origin });
+    // return undefined if not initialized
+    if (!isInitialized) return undefined;
 
     return {
-        initialized: isInitialized,
         isAuthenticated,
         user,
-        login,
-        logout,
+        login: () => keycloak.login(),
+        logout: () => keycloak.logout({ redirectUri: window.location.origin }),
     };
 };

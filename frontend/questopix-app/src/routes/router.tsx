@@ -16,7 +16,6 @@ import PathConsts from "src/routes/PathConstants"; // Import path strings
 // router context
 export interface MyRouterContext {
   auth: {
-    initialized: boolean;
     isAuthenticated: boolean;
     user: {
       username?: string;
@@ -25,7 +24,7 @@ export interface MyRouterContext {
     };
     login: () => void;
     logout: () => void;
-  };
+  } | undefined;
   queryClient: QueryClient;
 }
 

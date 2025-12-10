@@ -9,12 +9,7 @@ const LogoutPage = () => {
 
     useEffect(() => {
         if (!context.auth) {
-            console.log("Auth context not found");
-            return;
-        }
-
-        if (!context.auth.initialized) {
-            console.log("Auth context not initialized");
+            console.log("Auth context not found (or not initialized)");
             return;
         }
 

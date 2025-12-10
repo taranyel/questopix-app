@@ -15,4 +15,16 @@ const getKeycloak = () => {
     return keycloakInstance;
 };
 
-export { getKeycloak };
+let initializationPromise: Promise<boolean> | undefined;
+
+const initializeKeycloak = () => {
+    const keycloak = getKeycloak();
+    if (!initializationPromise) {
+        initializationPromise = keycloak.init({
+            onLoad: "check-sso",
+        });
+    }
+    return initializationPromise;
+};
+
+export { getKeycloak, initializeKeycloak };
