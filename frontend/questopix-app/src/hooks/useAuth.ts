@@ -17,6 +17,19 @@ export const useAuth = () => {
         if (didInit.current) return;
         didInit.current = true;
 
+        const updateState = (auth: boolean) => {
+            setIsAuthenticated(auth);
+            if (auth) {
+                setUser({
+                    username: keycloak.tokenParsed?.preferred_username,
+                    name: keycloak.tokenParsed?.name,
+                    email: keycloak.tokenParsed?.email,
+                });
+            } else {
+                setUser({});
+            }
+        };
+
         keycloak
             .init({
                 // this will check if the user is already logged in
@@ -24,36 +37,19 @@ export const useAuth = () => {
             })
             .then((authenticated) => {
                 // after init, we want to set the state
-                setIsAuthenticated(authenticated);
-                if (authenticated) {
-                    setUser({
-                        username: keycloak.tokenParsed?.preferred_username,
-                        name: keycloak.tokenParsed?.name,
-                        email: keycloak.tokenParsed?.email,
-                    });
-                }
+                updateState(authenticated);
                 setIsInitialized(true);
 
                 console.log("Keycloak initialized", keycloak);
             })
-            .catch((err) => {
-                console.error("Keycloak initialization failed", err);
-                setIsInitialized(true); // Still set initialized to true to unblock UI
-            });
 
         // Event listeners for dynamic updates
         keycloak.onAuthSuccess = () => {
-            setIsAuthenticated(true);
-            setUser({
-                username: keycloak.tokenParsed?.preferred_username,
-                name: keycloak.tokenParsed?.name,
-                email: keycloak.tokenParsed?.email,
-            });
+            updateState(true);
         };
 
         keycloak.onAuthLogout = () => {
-            setIsAuthenticated(false);
-            setUser({});
+            updateState(false);
         };
 
         keycloak.onTokenExpired = () => {
