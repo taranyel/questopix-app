@@ -23,6 +23,7 @@ export const GameDiscoverySection = () => {
               durationMinutes={game.durationMinutes}
               mentalDifficulty={game.mentalDifficulty}
               gradient={game.gradient}
+              imageSrc={game.image}
             />
           ))}
         </div>
