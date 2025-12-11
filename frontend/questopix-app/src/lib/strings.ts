@@ -79,24 +79,24 @@ export const STRINGS = {
       {
         title: 'Pražské legendy',
         subtitle:
-      'Prozkoumejte uličky Starého Města, odhalte dávné pražské pověsti a řešte hádanky inspirované skutečnými legendami o alchymistech, golemovi a tajemných místech Prahy.',
-    durationMinutes: 75,
-    mentalDifficulty: 3,
+          'Prozkoumejte uličky Starého Města, odhalte dávné pražské pověsti a řešte hádanky inspirované skutečnými legendami o alchymistech, golemovi a tajemných místech Prahy.',
+        durationMinutes: 75,
+        mentalDifficulty: 3,
       },
       {
         title: 'Šumavský poklad',
         subtitle:
-      'Vydejte se do hlubin šumavských lesů, sledujte stopy pašeráků, luštěte šifry v terénu a postupně skládejte indicie vedoucí k dávno ztracenému pokladu ukrytému v divoké přírodě.',
-    durationMinutes: 60,
-    mentalDifficulty: 5,
+          'Vydejte se do hlubin šumavských lesů, sledujte stopy pašeráků, luštěte šifry v terénu a postupně skládejte indicie vedoucí k dávno ztracenému pokladu ukrytému v divoké přírodě.',
+        durationMinutes: 60,
+        mentalDifficulty: 5,
 
       },
       {
         title: 'Věda v parku',
         subtitle:
-      'Interaktivní naučná hra v parku, kde pomocí jednoduchých pokusů a logických úloh objevujete fyzikální zákony, principy přírody a technologie zábavnou formou přímo venku.',
-    durationMinutes: 45,
-    mentalDifficulty: 7,
+          'Interaktivní naučná hra v parku, kde pomocí jednoduchých pokusů a logických úloh objevujete fyzikální zákony, principy přírody a technologie zábavnou formou přímo venku.',
+        durationMinutes: 45,
+        mentalDifficulty: 7,
 
       },
     ],
@@ -141,11 +141,11 @@ export const STRINGS = {
     columns: {
       product: {
         title: 'Produkt',
-        links: ['Marketplace', 'Editor her', 'Mobilní appka', 'Dokumentace'],
+        links: ['Marketplace', 'Editor her', 'Mobilní appka'],
       },
       about: {
         title: 'O projektu',
-        links: ['Přihlášení', 'Registrace', 'Kontakt', 'O nás'],
+        links: ['Přihlášení', 'Registrace', 'O nás'],
       },
     },
     copyright: '© 2025 Questonix – projekt realizovaný v rámci bakalářské práce a PM2',

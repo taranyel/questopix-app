@@ -21,16 +21,13 @@ export const Footer = () => {
             <FooterColumn title={STRINGS.footer.columns.product.title}>
               <ul className="space-y-2.5 md:space-y-3.5">
                 <li>
-                  <a href="#" title="Coming soon" aria-disabled="true" className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.product.links[0]}</a>
+                  <Link to={PathConstants.MARKETPLACE} aria-disabled="true" className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.product.links[0]}</Link>
                 </li>
                 <li>
-                  <a href="#" title="Coming soon" aria-disabled="true" className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.product.links[1]}</a>
+                  <Link to={PathConstants.NEW_GAME} aria-disabled="true" className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.product.links[1]}</Link>
                 </li>
                 <li>
-                  <a href="#" title="Coming soon" aria-disabled="true" className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.product.links[2]}</a>
-                </li>
-                <li>
-                  <a href="#" title="Coming soon" aria-disabled="true" className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.product.links[3]}</a>
+                  <a href="https://github.com/rjnk/questopix-android" target="_blank" rel="noopener noreferrer" aria-disabled="true" className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.product.links[2]}</a>
                 </li>
               </ul>
             </FooterColumn>
@@ -45,10 +42,14 @@ export const Footer = () => {
                   <Link to={PathConstants.LOGIN} className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.about.links[1]}</Link>
                 </li>
                 <li>
-                  <a href="#" title="Coming soon" aria-disabled="true" className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.about.links[2]}</a>
-                </li>
-                <li>
-                  <a href="#" title="Coming soon" aria-disabled="true" className="text-text-secondary hover:text-text-primary transition-colors text-sm">{STRINGS.footer.columns.about.links[3]}</a>
+                  <Link
+                    to={PathConstants.ROOT}
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    aria-disabled="true"
+                    className="text-text-secondary hover:text-text-primary transition-colors text-sm"
+                  >
+                    {STRINGS.footer.columns.about.links[2]}
+                  </Link>
                 </li>
               </ul>
             </FooterColumn>
