@@ -46,7 +46,7 @@ const indexRoute = createRoute({
 });
 
 const loginRoute = createRoute({
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => mainLayoutRoute,
   path: PathConsts.LOGIN, // "/login"
   component: LoginPage,
   beforeLoad: ({ context }) => {
@@ -115,11 +115,10 @@ export const myGamesDetailRoute = createRoute({
 
 // route Tree
 const routeTree = rootRoute.addChildren([
-  loginRoute,
   mainLayoutRoute.addChildren([
     // public
     indexRoute,
-
+    loginRoute,
     marketplaceRoute,
     marketplaceDetailRoute,
 
