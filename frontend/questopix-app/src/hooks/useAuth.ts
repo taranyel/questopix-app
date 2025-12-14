@@ -34,8 +34,14 @@ export const useAuth = () => {
                 updateState(authenticated);
                 setIsInitialized(true);
 
-                console.log("Keycloak initialized", keycloak);
+                console.log("[useAuth] Keycloak initialized", keycloak);
             })
+            // if init fails, we consider user not authenticated but we can continue
+            .catch((error) => {
+                console.error("[useAuth] Failed to initialize Keycloak", error);
+                updateState(false);
+                setIsInitialized(true);
+            });
 
         // Event listeners for dynamic updates
         keycloak.onAuthSuccess = () => {
@@ -48,7 +54,10 @@ export const useAuth = () => {
 
         keycloak.onTokenExpired = () => {
             keycloak.updateToken(30).catch(() => {
-                console.error('Failed to refresh token');
+                console.error('[useAuth] Failed to refresh token');
+                // Purge auth state and logout since token is invalid
+                updateState(false);
+                keycloak.logout({ redirectUri: window.location.origin });
             });
         };
     }, [keycloak]);
