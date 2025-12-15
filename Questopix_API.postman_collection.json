@@ -1,0 +1,340 @@
+{
+	"info": {
+		"_postman_id": "questopix-api-collection",
+		"name": "Questopix API",
+		"description": "API collection for Questopix application with Keycloak authentication",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{access_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Get Access Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"access_token\", jsonData.access_token);",
+									"pm.collectionVariables.set(\"refresh_token\", jsonData.refresh_token);",
+									"console.log(\"Access token saved to collection variable\");"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "questopix-frontend",
+									"type": "text"
+								},
+								{
+									"key": "username",
+									"value": "user",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "test",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token",
+							"host": [
+								"{{keycloak_url}}"
+							],
+							"path": [
+								"realms",
+								"{{realm}}",
+								"protocol",
+								"openid-connect",
+								"token"
+							]
+						},
+						"description": "Authenticates with Keycloak and retrieves an access token. The token is automatically saved to the collection variable `access_token`."
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints for Keycloak"
+		},
+		{
+			"name": "Public Endpoints",
+			"item": [
+				{
+					"name": "Get All Games",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_base_url}}/games",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"games"
+							],
+							"query": [
+								{
+									"key": "createdBy",
+									"value": "",
+									"description": "Filter by creator username",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieve all games (public endpoint, no auth required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Game by ID",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_base_url}}/games/:game_id",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"games",
+								":game_id"
+							],
+							"variable": [
+								{
+									"key": "game_id",
+									"value": "1",
+									"description": "Game ID"
+								}
+							]
+						},
+						"description": "Retrieve a specific game by ID (public endpoint, no auth required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_base_url}}/healthcheck",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"healthcheck"
+							]
+						},
+						"description": "Check API health status"
+					},
+					"response": []
+				}
+			],
+			"description": "Public endpoints that don't require authentication"
+		},
+		{
+			"name": "Protected Endpoints",
+			"item": [
+				{
+					"name": "Get User Profile",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.user && jsonData.user.username) {",
+									"    pm.collectionVariables.set(\"username\", jsonData.user.username);",
+									"    console.log(\"Username saved: \" + jsonData.user.username);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_base_url}}/profile",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"profile"
+							]
+						},
+						"description": "Get current authenticated user's profile information. Requires Bearer token authentication. Automatically saves the username to collection variables."
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Games",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_base_url}}/games?createdBy={{username}}",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"games"
+							],
+							"query": [
+								{
+									"key": "createdBy",
+									"value": "{{username}}"
+								}
+							]
+						},
+						"description": "Get all games created by the authenticated user. Uses the username from the profile endpoint. Make sure to run 'Get User Profile' first to populate the username variable."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Game",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"My Test Game\",\n  \"description\": \"A test game created via Postman\",\n  \"stages\": [\n    {\n      \"id\": \"stage-1\",\n      \"title\": \"Stage 1\",\n      \"description\": \"First stage of the game\",\n      \"locations\": [\n        {\n          \"id\": \"location-1\",\n          \"title\": \"Start Location\",\n          \"description\": \"The starting point\",\n          \"imageUrl\": \"https://example.com/image.jpg\",\n          \"coordinates\": {\n            \"latitude\": 40.7128,\n            \"longitude\": -74.0060\n          },\n          \"actions\": [\n            {\n              \"id\": \"action-1\",\n              \"title\": \"Find the clue\",\n              \"description\": \"Look for the hidden clue\",\n              \"type\": \"QUESTION\",\n              \"content\": {\n                \"question\": \"What is the capital of France?\",\n                \"answer\": \"Paris\"\n              }\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{api_base_url}}/games",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"games"
+							]
+						},
+						"description": "Create a new game. Requires Bearer token authentication. The game will be created as a draft and assigned to the authenticated user."
+					},
+					"response": []
+				},
+				{
+					"name": "Make Game Private",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{api_base_url}}/games/:game_id?isPublished=true&isPublic=false",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"games",
+								":game_id"
+							],
+							"query": [
+								{
+									"key": "isPublished",
+									"value": "true",
+									"description": "Whether the game is published"
+								},
+								{
+									"key": "isPublic",
+									"value": "false",
+									"description": "Set to false to make the game private"
+								}
+							],
+							"variable": [
+								{
+									"key": "game_id",
+									"value": "1",
+									"description": "ID of the game to update"
+								}
+							]
+						},
+						"description": "Change game visibility to private. Set isPublic=false to make private, isPublic=true to make public. The isPublished parameter controls whether the game is published or draft."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints that require authentication (Bearer token)"
+		}
+	],
+	"variable": [
+		{
+			"key": "api_base_url",
+			"value": "http://localhost:8081/questopix/api",
+			"type": "string"
+		},
+		{
+			"key": "keycloak_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "realm",
+			"value": "questopix",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refresh_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "username",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

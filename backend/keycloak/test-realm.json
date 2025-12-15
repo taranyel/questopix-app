@@ -13,7 +13,8 @@
       "publicClient": true,
       "redirectUris": ["*"],
       "webOrigins": ["*"],
-      "standardFlowEnabled": true
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true
     },
     {
       "clientId": "questopix-backend",
